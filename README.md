@@ -1,21 +1,36 @@
 # Serverless Event Management System
 
-## Cloud-Based Event Management and Registration System Using AWS
+A Cloud Computing project built using AWS serverless services.
 
-A serverless cloud application for creating, managing, and registering for events using AWS cloud services.
+## Technologies Used
 
-## Technologies
+- Frontend: HTML, CSS, JavaScript
+- Backend: Python and AWS Lambda
+- API: Amazon API Gateway
+- Database: Amazon DynamoDB
+- Authentication: Amazon Cognito
+- Hosting: Amazon S3 and CloudFront
+- Monitoring: Amazon CloudWatch
+- Email notifications: Amazon SES
 
-- HTML
-- CSS
-- JavaScript
-- Python
-- AWS Lambda
-- Amazon API Gateway
-- Amazon DynamoDB
-- Amazon Cognito
-- Amazon SES
-- Amazon S3
-- Amazon CloudFront
-- Amazon CloudWatch
-- AWS SAM
+## Main Features
+
+- Admin login and event management
+- Participant registration and login
+- Event browsing and registration
+- Participant and registration management
+- Notifications
+
+## AWS Region
+
+Asia Pacific (Mumbai) — `ap-south-1`
+
+## Project Structure
+
+- `frontend/` — Website pages, styles, and JavaScript
+- `backend/functions/` — AWS Lambda function source code
+- `template.yaml` — AWS SAM template file
+
+## Note
+
+This project is developed as an academic Cloud Computing project. AWS resources must be configured separately for the application to run.
