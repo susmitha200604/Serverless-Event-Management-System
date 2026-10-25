@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+    name="description"
+    content="VEDA 2026 Fest Administration Dashboard."
+>
+
+<title>VEDA 2026 | Admin Dashboard</title>
+
+<link
+    rel="stylesheet"
+    href="css/style.css"
+>
+
+<!-- ADMIN AUTHORIZATION -->
+
+<script>
+    (function () {
+
+        const authenticated =
+            sessionStorage.getItem("adminAuthenticated");
+
+        const role =
+            sessionStorage.getItem("adminRole");
+
+        if (
+            authenticated !== "true" ||
+            role !== "administrator"
+        ) {
+
+            window.location.href =
+                "admin-login.html";
+
+        }
+
+    })();
+</script>
+
+
+</head>
+
+<body class="dashboard-page admin-dashboard-page">
+
+<!-- =========================================
+     SIDEBAR
+========================================== -->
+
+<aside class="dashboard-sidebar">
+
+    <div class="dashboard-brand">
+
+        <span class="brand-icon">
+            V
+        </span>
+
+        <div>
+
+            <strong>
+                VEDA 2026
+            </strong>
+
+            <span>
+                Fest Administration
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <nav class="dashboard-nav">
+
+        <a
+            href="admin-dashboard.html"
+            class="dashboard-nav-item active"
+        >
+            <span class="nav-icon">▦</span>
+            <span>Dashboard</span>
+        </a>
+
+
+        <a
+            href="admin-events.html"
+            class="dashboard-nav-item"
+        >
+            <span class="nav-icon">◫</span>
+            <span>Manage Events</span>
+        </a>
+
+
+        <a
+            href="admin-registrations.html"
+            class="dashboard-nav-item"
+        >
+            <span class="nav-icon">◎</span>
+            <span>Registrations</span>
+        </a>
+
+
+        <a
+            href="admin-participants.html"
+            class="dashboard-nav-item"
+        >
+            <span class="nav-icon">♙</span>
+            <span>Participants</span>
+        </a>
+
+
+        <a
+            href="admin-notifications.html"
+            class="dashboard-nav-item"
+        >
+            <span class="nav-icon">✉</span>
+            <span>Notifications</span>
+        </a>
+
+    </nav>
+
+
+    <div class="dashboard-sidebar-bottom">
+
+        <a
+            href="index.html"
+            class="dashboard-nav-item"
+        >
+            <span class="nav-icon">←</span>
+            <span>Back to Website</span>
+        </a>
+
+
+        <button
+            type="button"
+            class="dashboard-nav-item logout-button"
+            id="adminLogout"
+        >
+            <span class="nav-icon">↪</span>
+            <span>Sign Out</span>
+        </button>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =========================================
+     MAIN CONTENT
+========================================== -->
+
+<main class="dashboard-main">
+
+
+    <!-- TOP BAR -->
+
+    <header class="dashboard-topbar">
+
+        <div>
+
+            <span class="dashboard-page-label">
+                VEDA 2026
+            </span>
+
+            <h1>
+                Dashboard
+            </h1>
+
+        </div>
+
+
+        <div class="dashboard-user">
+
+            <div class="dashboard-avatar">
+                AD
+            </div>
+
+            <div>
+
+                <strong>
+                    Administrator
+                </strong>
+
+                <span>
+                    Fest Admin
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- WELCOME -->
+
+    <section class="dashboard-welcome admin-dashboard-hero">
+
+        <div>
+
+            <span class="eyebrow">
+                FEST MANAGEMENT
+            </span>
+
+            <h2>
+                Welcome back, Admin
+            </h2>
+
+            <p>
+                Manage VEDA 2026 events, registrations,
+                participants and fest activities from
+                one centralized dashboard.
+            </p>
+
+        </div>
+
+
+        <a
+            href="create-event.html"
+            class="dashboard-primary-button"
+        >
+            <span>+</span>
+            Create Event
+        </a>
+
+    </section>
+
+
+
+    <!-- STATISTICS -->
+
+    <section
+        class="dashboard-stats"
+        aria-label="VEDA 2026 statistics"
+    >
+
+
+        <article class="stat-card">
+
+            <span class="stat-icon">
+                ◫
+            </span>
+
+            <div>
+
+                <span class="stat-label">
+                    TOTAL EVENTS
+                </span>
+
+                <strong id="totalEvents">
+                    0
+                </strong>
+
+                <small>
+                    Events in VEDHA 2026
+                </small>
+
+            </div>
+
+        </article>
+
+
+
+        <article class="stat-card">
+
+            <span class="stat-icon">
+                📅
+            </span>
+
+            <div>
+
+                <span class="stat-label">
+                    TOTAL CATEGORIES
+                </span>
+
+                <strong id="upcomingEvents">
+                    0
+                </strong>
+
+                <small>
+                    Categories available in VEDA 2026
+                </small>
+
+            </div>
+
+        </article>
+
+
+
+        <article class="stat-card">
+
+            <span class="stat-icon">
+                ◎
+            </span>
+
+            <div>
+
+                <span class="stat-label">
+                    REGISTRATIONS
+                </span>
+
+                <strong id="totalRegistrations">
+                    0
+                </strong>
+
+                <small>
+                    Event registrations
+                </small>
+
+            </div>
+
+        </article>
+
+
+
+        <article class="stat-card">
+
+            <span class="stat-icon">
+                ♙
+            </span>
+
+            <div>
+
+                <span class="stat-label">
+                    PARTICIPANTS
+                </span>
+
+                <strong id="totalParticipants">
+                    0
+                </strong>
+
+                <small>
+                    Registered participants
+                </small>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+
+    <!-- QUICK ACTIONS -->
+
+    <section class="dashboard-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    FEST ADMINISTRATION
+                </span>
+
+                <h2>
+                    Quick Actions
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-tools-grid">
+
+
+            <a
+                href="admin-events.html"
+                class="admin-tool-card"
+            >
+
+                <div class="admin-tool-icon">
+                    ◫
+                </div>
+
+                <div class="admin-tool-content">
+
+                    <h3>
+                        Manage Events
+                    </h3>
+
+                    <p>
+                        Create, edit and manage all
+                        VEDA 2026 events.
+                    </p>
+
+                    <span>
+                        Manage Events →
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <a
+                href="admin-registrations.html"
+                class="admin-tool-card"
+            >
+
+                <div class="admin-tool-icon">
+                    ◎
+                </div>
+
+                <div class="admin-tool-content">
+
+                    <h3>
+                        Registrations
+                    </h3>
+
+                    <p>
+                        Monitor registrations for
+                        every fest event.
+                    </p>
+
+                    <span>
+                        View Registrations →
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <a
+                href="admin-participants.html"
+                class="admin-tool-card"
+            >
+
+                <div class="admin-tool-icon">
+                    ♙
+                </div>
+
+                <div class="admin-tool-content">
+
+                    <h3>
+                        Participants
+                    </h3>
+
+                    <p>
+                        View participant information
+                        and event participation.
+                    </p>
+
+                    <span>
+                        View Participants →
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <a
+                href="admin-notifications.html"
+                class="admin-tool-card"
+            >
+
+                <div class="admin-tool-icon">
+                    ✉
+                </div>
+
+                <div class="admin-tool-content">
+
+                    <h3>
+                        Notifications
+                    </h3>
+
+                    <p>
+                        Manage announcements and
+                        important fest updates.
+                    </p>
+
+                    <span>
+                        Manage Notifications →
+                    </span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+   <!-- EVENT CATEGORIES -->
+
+    <section class="dashboard-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    VEDA 2026 SCHEDULE
+                </span>
+
+                <h2>
+                   Total Categories
+                </h2>
+
+            </div>
+
+
+            <a
+                href="admin-events.html"
+                class="dashboard-panel-link"
+            >
+                View All Events →
+            </a>
+
+        </div>
+
+
+        <div
+            id="upcomingEventsList"
+            class="admin-event-list"
+        >
+
+            <div class="dashboard-loading">
+
+                <span class="loading-spinner"></span>
+
+                <span>
+                    Loading events...
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- DASHBOARD MESSAGE -->
+
+    <div
+        id="dashboardMessage"
+        class="dashboard-message"
+        hidden
+        role="status"
+    ></div>
+
+
+</main>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script src="js/admin.js"></script>
+
+<script src="js/admin-security.js"></script>
+
+
+</body>
+
+</html>

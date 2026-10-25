@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Browse and register for available events."
+    >
+
+    <title>Events | Participant Portal</title>
+
+    <link
+        rel="stylesheet"
+        href="../../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/participant.css"
+    >
+
+    <!-- =====================================================
+         EVENTS PAGE UI ENHANCEMENTS
+    ====================================================== -->
+
+    <style>
+
+        /* =====================================================
+           EVENT CARD
+        ====================================================== */
+
+        .participant-event-card {
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .participant-event-card:hover {
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================================
+           REGISTER BUTTON
+        ====================================================== */
+
+        .participant-event-register-btn {
+            transition:
+                background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .participant-event-register-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+
+        /* =====================================================
+           REGISTERED BUTTON
+        ====================================================== */
+
+        .participant-event-register-btn.registered {
+            background: #ecfdf3 !important;
+            color: #15803d !important;
+            border: 1px solid #86efac !important;
+            cursor: default !important;
+            font-weight: 600;
+        }
+
+        .participant-event-register-btn.registered:hover {
+            transform: none;
+        }
+
+
+        /* =====================================================
+           REGISTRATION SUCCESS
+        ====================================================== */
+
+        .participant-registration-message.success {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 12px 14px;
+
+            margin-top: 8px;
+
+            border-radius: 10px;
+
+            background: #ecfdf3;
+
+            border: 1px solid #bbf7d0;
+
+            color: #166534;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+        .participant-registration-message.success::before {
+            content: "✓";
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 22px;
+            height: 22px;
+
+            border-radius: 50%;
+
+            background: #22c55e;
+
+            color: white;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           REGISTRATION ERROR
+        ====================================================== */
+
+        .participant-registration-message.error {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 12px 14px;
+
+            margin-top: 8px;
+
+            border-radius: 10px;
+
+            background: #fef2f2;
+
+            border: 1px solid #fecaca;
+
+            color: #b91c1c;
+
+            font-size: 14px;
+
+            font-weight: 500;
+        }
+
+
+        /* =====================================================
+           EVENT REGISTERED STATUS
+        ====================================================== */
+
+        .participant-event-status.registered {
+            color: #15803d;
+            background: #ecfdf3;
+            border-color: #bbf7d0;
+        }
+
+
+        /* =====================================================
+           MODAL OPEN
+        ====================================================== */
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+
+        /* =====================================================
+           REGISTRATION INFO
+        ====================================================== */
+
+        .participant-registration-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+
+            padding: 12px 14px;
+
+            margin-top: 4px;
+
+            border-radius: 10px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e2e8f0;
+        }
+
+        .participant-registration-info-icon {
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 22px;
+            height: 22px;
+
+            border-radius: 50%;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+        .participant-registration-info p {
+            margin: 0;
+
+            color: #475569;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           MODAL CLOSE BUTTON
+        ====================================================== */
+
+        .participant-modal-close {
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           DISABLED REGISTERED BUTTON
+        ====================================================== */
+
+        .participant-event-register-btn:disabled.registered {
+            opacity: 1;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="participant-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="participant-sidebar">
+
+        <!-- BRAND -->
+
+        <div class="participant-brand">
+
+            <div class="participant-brand-icon">
+                EM
+            </div>
+
+            <div>
+
+                <h2>
+                    Event Management
+                </h2>
+
+                <span>
+                    Participant Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="participant-navigation">
+
+            <!-- DASHBOARD -->
+
+            <a
+                href="participant-dashboard.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <!-- EVENTS -->
+
+            <a
+                href="participant-events.html"
+                class="participant-nav-link active"
+            >
+
+                <span class="participant-nav-icon">
+                    ▣
+                </span>
+
+                <span>
+                    Events
+                </span>
+
+            </a>
+
+
+            <!-- REGISTRATIONS -->
+
+            <a
+                href="participant-registrations.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ✓
+                </span>
+
+                <span>
+                    My Registrations
+                </span>
+
+            </a>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <a
+                href="participant-notifications.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ♧
+                </span>
+
+                <span>
+                    Notifications
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- LOGOUT -->
+
+        <div class="participant-sidebar-bottom">
+
+            <button
+                type="button"
+                id="participantLogoutButton"
+                class="participant-logout-button"
+            >
+
+                <span class="participant-nav-icon">
+                    ↪
+                </span>
+
+                <span>
+                    Logout
+                </span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="participant-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="participant-topbar">
+
+            <div>
+
+                <span class="participant-page-label">
+                    PARTICIPANT PORTAL
+                </span>
+
+                <h1>
+                    Events
+                </h1>
+
+            </div>
+
+
+            <!-- USER AREA -->
+
+            <div class="participant-user-area">
+
+
+                <!-- NOTIFICATION -->
+
+                <a
+                    href="participant-notifications.html"
+                    class="participant-notification-button"
+                    aria-label="Notifications"
+                >
+                    ♧
+                </a>
+
+
+                <!-- AVATAR -->
+
+                <button
+                    type="button"
+                    id="participantAvatar"
+                    class="participant-user-avatar"
+                    aria-label="Open participant profile"
+                    title="Profile"
+                >
+                    P
+                </button>
+
+
+                <!-- USER DETAILS -->
+
+                <div class="participant-user-details">
+
+                    <strong id="participantTopName">
+                        Participant
+                    </strong>
+
+                    <span>
+                        Participant
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             EVENT DISCOVERY
+        ================================================== -->
+
+        <section class="participant-events-summary">
+
+            <div>
+
+                <span class="participant-events-label">
+                    EVENT DISCOVERY
+                </span>
+
+                <h2>
+                    Discover Upcoming Events
+                </h2>
+
+                <p>
+                    Explore upcoming events and register for activities
+                    that interest you.
+                </p>
+
+            </div>
+
+
+            <div class="participant-events-total">
+
+                <span>
+                    AVAILABLE EVENTS
+                </span>
+
+                <strong id="participantEventsCount">
+                    0
+                </strong>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SEARCH & FILTER
+        ================================================== -->
+
+        <section class="participant-events-toolbar">
+
+
+            <!-- SEARCH -->
+
+            <div class="participant-event-search">
+
+                <label for="eventSearch">
+                    Search Events
+                </label>
+
+                <div class="participant-search-box">
+
+                    <span>
+                        ⌕
+                    </span>
+
+                    <input
+                        type="search"
+                        id="eventSearch"
+                        placeholder="Search events by name..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY -->
+
+            <div class="participant-event-filter">
+
+                <label for="eventCategoryFilter">
+                    Category
+                </label>
+
+                <select id="eventCategoryFilter">
+
+                    <option value="all">
+                        All Categories
+                    </option>
+
+                    <option value="technical">
+                        Technical
+                    </option>
+
+                    <option value="cultural">
+                        Cultural
+                    </option>
+
+                    <option value="creative">
+                        Creative
+                    </option>
+
+                    <option value="sports">
+                        Sports
+                    </option>
+
+                    <option value="workshop">
+                        Workshop
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             AVAILABLE EVENTS
+        ================================================== -->
+
+        <section class="participant-events-section">
+
+
+            <div class="participant-section-heading">
+
+                <div>
+
+                    <h2>
+                        Available Events
+                    </h2>
+
+                    <p>
+                        Events currently open for participant registration.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EVENTS -->
+
+            <div
+                id="participantEventsContainer"
+                class="participant-events-grid"
+            >
+
+                <div class="participant-events-loading">
+
+                    <div class="participant-loading-spinner"></div>
+
+                    <p>
+                        Loading available events...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EMPTY -->
+
+            <div
+                id="noEventsMessage"
+                class="participant-events-empty"
+                hidden
+            >
+
+                <div class="participant-events-empty-icon">
+                    E
+                </div>
+
+                <h3>
+                    No Events Found
+                </h3>
+
+                <p>
+                    No events match your current search or category.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     REGISTRATION MODAL
+===================================================== -->
+
+<div
+    id="registrationModal"
+    class="participant-registration-modal"
+    hidden
+>
+
+
+    <!-- OVERLAY -->
+
+    <div
+        id="registrationOverlay"
+        class="participant-registration-overlay"
+    ></div>
+
+
+
+    <!-- DIALOG -->
+
+    <div
+        class="participant-registration-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="registrationModalTitle"
+    >
+
+
+        <!-- HEADER -->
+
+        <div class="participant-registration-header">
+
+            <div>
+
+                <span>
+                    EVENT REGISTRATION
+                </span>
+
+                <h2 id="registrationModalTitle">
+                    Register for Event
+                </h2>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="closeRegistrationModal"
+                class="participant-modal-close"
+                aria-label="Close registration form"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <form
+            id="registrationForm"
+            novalidate
+        >
+
+
+            <!-- EVENT -->
+
+            <div class="participant-form-group">
+
+                <label for="registrationEventName">
+                    Event
+                </label>
+
+                <input
+                    type="text"
+                    id="registrationEventName"
+                    readonly
+                >
+
+            </div>
+
+
+
+            <!-- NAME -->
+
+            <div class="participant-form-group">
+
+                <label for="registrationParticipantName">
+                    Participant Name
+                </label>
+
+                <input
+                    type="text"
+                    id="registrationParticipantName"
+                    readonly
+                >
+
+            </div>
+
+
+
+            <!-- EMAIL -->
+
+            <div class="participant-form-group">
+
+                <label for="registrationEmail">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="registrationEmail"
+                    readonly
+                >
+
+            </div>
+
+
+
+            <!-- PHONE -->
+
+            <div class="participant-form-group">
+
+                <label for="registrationPhone">
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="registrationPhone"
+                    placeholder="Enter phone number"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- COLLEGE -->
+
+            <div class="participant-form-group">
+
+                <label for="registrationCollege">
+                    College
+                </label>
+
+                <input
+                    type="text"
+                    id="registrationCollege"
+                    placeholder="Enter college name"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- DEPARTMENT -->
+
+            <div class="participant-form-group">
+
+                <label for="registrationDepartment">
+                    Department
+                </label>
+
+                <input
+                    type="text"
+                    id="registrationDepartment"
+                    placeholder="Enter department"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- COLLEGE ID -->
+
+            <div class="participant-form-group">
+
+                <label for="registrationCollegeId">
+                    College ID
+                </label>
+
+                <input
+                    type="text"
+                    id="registrationCollegeId"
+                    placeholder="Enter college ID"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- INFORMATION -->
+
+            <div class="participant-registration-info">
+
+                <span class="participant-registration-info-icon">
+                    ✓
+                </span>
+
+                <p>
+                    Your participant name and email are taken automatically
+                    from your account.
+                </p>
+
+            </div>
+
+
+
+            <!-- MESSAGE -->
+
+            <div
+                id="registrationMessage"
+                class="participant-registration-message"
+                hidden
+            ></div>
+
+
+
+            <!-- BUTTONS -->
+<div class="participant-registration-actions">
+
+    <button
+        type="button"
+        id="cancelRegistration"
+        class="participant-modal-cancel"
+    >
+        <span>Cancel</span>
+    </button>
+
+    <button
+        type="submit"
+        id="confirmRegistration"
+        class="participant-modal-confirm"
+    >
+        <span class="register-btn-icon">✓</span>
+        <span>Complete Registration</span>
+    </button>
+
+</div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script
+    src="../js/participant-events.js"
+></script>
+
+
+</body>
+
+</html>

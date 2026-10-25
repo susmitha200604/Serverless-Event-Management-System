@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Administrator login for the Serverless Event Management System."
+    >
+
+    <title>
+        Administrator Login | Serverless Event Management System
+    </title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body class="auth-page">
+
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <a
+                href="index.html"
+                class="brand"
+            >
+
+                <span class="brand-icon">
+                    SE
+                </span>
+
+                <span>
+                    Serverless Event Management System
+                </span>
+
+            </a>
+
+
+            <nav class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="events.html">
+                    Events
+                </a>
+
+                <a href="portal.html">
+                    Login
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- Admin Login -->
+
+    <main class="auth-main">
+
+        <div class="auth-container">
+
+            <div class="auth-card">
+
+
+                <div class="auth-header">
+
+                    <span class="eyebrow">
+                        ADMINISTRATOR ACCESS
+                    </span>
+
+                    <h1>
+                        Administrator Login
+                    </h1>
+
+                    <p>
+                        Sign in to manage events, registrations
+                        and platform operations.
+                    </p>
+
+                </div>
+
+
+
+                <form
+                    id="adminLoginForm"
+                    class="auth-form"
+                    novalidate
+                >
+
+
+                    <div class="form-group">
+
+                        <label for="adminEmail">
+                            Administrator Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="adminEmail"
+                            placeholder="admin@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <small
+                            class="form-error"
+                            id="adminEmailError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="adminPassword">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="adminPassword"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="adminPasswordToggle"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                        <small
+                            class="form-error"
+                            id="adminPasswordError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <div
+                        id="adminLoginMessage"
+                        class="auth-message"
+                        hidden
+                        role="alert"
+                    ></div>
+
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary auth-submit"
+                        id="adminLoginButton"
+                    >
+                        Administrator Sign In
+                    </button>
+
+
+                </form>
+
+
+
+                <div class="auth-footer">
+
+                    <p>
+
+                        Not an administrator?
+
+                        <a href="portal.html">
+                            Choose another account
+                        </a>
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <footer class="footer">
+
+        <div class="footer-bottom">
+
+            © 2026 Serverless Event Management System.
+            All rights reserved.
+
+        </div>
+
+    </footer>
+
+
+    
+    <script src="js/admin-auth.js"></script>
+
+</body>
+
+</html>
+```

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Create a participant account for the Serverless Event Management System.">
+
+    <title>Create Participant Account | Event Management</title>
+
+    <link rel="stylesheet" href="../css/participant.css">
+
+</head>
+
+
+<body class="participant-register-page">
+
+    <!-- =====================================================
+         TOP BRAND BAR
+    ====================================================== -->
+
+    <header class="participant-topbar">
+
+        <div class="participant-brand">
+
+            <div class="participant-brand-logo">
+                EM
+            </div>
+
+            <div class="participant-brand-text">
+
+                <h2>Event Management</h2>
+
+                <p>College Fest</p>
+
+            </div>
+
+        </div>
+
+        <div class="participant-topbar-label">
+            Participant Portal
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="participant-register-main">
+
+
+        <!-- =================================================
+             LEFT INFORMATION PANEL
+        ================================================== -->
+
+        <aside class="participant-register-info">
+
+            <div class="info-content">
+
+                <span class="info-badge">
+                    SERVERLESS EVENT MANAGEMENT SYSTEM
+                </span>
+
+                <h1>
+                    One Account.
+                    <br>
+                    <span>Every Event.</span>
+                </h1>
+
+                <p class="info-description">
+                    Create your participant account and get access
+                    to upcoming college events, registrations,
+                    notifications and participation details.
+                </p>
+
+
+                <!-- FEATURE 1 -->
+
+                <div class="info-feature">
+
+                    <div class="info-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <strong>Explore Events</strong>
+
+                        <span>
+                            Discover workshops, competitions,
+                            technical events and college activities.
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURE 2 -->
+
+                <div class="info-feature">
+
+                    <div class="info-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <strong>Easy Registration</strong>
+
+                        <span>
+                            Register for available events and
+                            manage your participation easily.
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- FEATURE 3 -->
+
+                <div class="info-feature">
+
+                    <div class="info-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <strong>Stay Updated</strong>
+
+                        <span>
+                            Receive event notifications and important
+                            participation updates.
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECT QUOTE -->
+
+                <div class="project-quote">
+
+                    <div class="quote-mark">
+                        "
+                    </div>
+
+                    <p>
+                        A simple serverless platform designed to make
+                        college event participation faster and easier.
+                    </p>
+
+                    <span>
+                        — Serverless Event Management System
+                    </span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================================
+             REGISTRATION CARD
+        ================================================== -->
+
+        <section class="participant-register-card">
+
+
+            <!-- HEADER -->
+
+            <div class="participant-register-heading">
+
+                <span class="register-eyebrow">
+                    PARTICIPANT ACCOUNT
+                </span>
+
+                <h2>
+                    Create Your Account
+                </h2>
+
+                <p>
+                    Enter your details below to create your
+                    participant account.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 FORM
+            ================================================== -->
+
+            <form
+    id="participantRegisterForm"
+    class="participant-register-form"
+>
+
+
+                <!-- FULL NAME -->
+
+                <div class="participant-form-group full-width">
+
+                    <label for="participantName">
+                        Full Name
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="participantName"
+                        name="participantName"
+                        placeholder="Enter your full name"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="participant-form-group">
+
+                    <label for="participantEmail">
+                        Email Address
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="participantEmail"
+                        name="participantEmail"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="participant-form-group">
+
+                    <label for="participantPhone">
+                        Phone Number
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="participantPhone"
+                        name="participantPhone"
+                        placeholder="Enter 10-digit phone number"
+                        maxlength="10"
+                        autocomplete="tel"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- COLLEGE -->
+
+                <div class="participant-form-group full-width">
+
+                    <label for="participantCollege">
+                        College / University
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="participantCollege"
+                        name="participantCollege"
+                        placeholder="Enter your college or university"
+                        maxlength="150"
+                        autocomplete="organization"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DEPARTMENT -->
+
+                <div class="participant-form-group">
+
+                    <label for="participantDepartment">
+                        Department
+                        <span>*</span>
+                    </label>
+
+                    <select
+                        id="participantDepartment"
+                        name="participantDepartment"
+                        required
+                    >
+
+                        <option value="">
+                            Select department
+                        </option>
+
+                        <option value="CSE">
+                            Computer Science & Engineering
+                        </option>
+
+                        <option value="AIML">
+                            Artificial Intelligence & Machine Learning
+                        </option>
+
+                        <option value="ECE">
+                            Electronics & Communication Engineering
+                        </option>
+
+                        <option value="EEE">
+                            Electrical & Electronics Engineering
+                        </option>
+
+                        <option value="ME">
+                            Mechanical Engineering
+                        </option>
+
+                        <option value="CE">
+                            Civil Engineering
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- COLLEGE ID -->
+
+                <div class="participant-form-group">
+
+                    <label for="participantCollegeId">
+                        College ID
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="participantCollegeId"
+                        name="participantCollegeId"
+                        placeholder="Example: 24A91A05XX"
+                        maxlength="50"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="participant-form-group">
+
+                    <label for="participantPassword">
+                        Password
+                        <span>*</span>
+                    </label>
+
+                    <div class="participant-password-wrapper">
+
+                        <input
+                            type="password"
+                            id="participantPassword"
+                            name="participantPassword"
+                            placeholder="Create a password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="participantPasswordToggle"
+                            class="participant-password-toggle"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                    <small>
+                        Minimum 8 characters.
+                    </small>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="participant-form-group">
+
+                    <label for="participantConfirmPassword">
+                        Confirm Password
+                        <span>*</span>
+                    </label>
+
+                    <div class="participant-password-wrapper">
+
+                        <input
+                            type="password"
+                            id="participantConfirmPassword"
+                            name="participantConfirmPassword"
+                            placeholder="Re-enter your password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="participantConfirmPasswordToggle"
+                            class="participant-password-toggle"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+
+                <div
+                    id="participantRegisterMessage"
+                    class="participant-form-message"
+                    hidden
+                    role="alert"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- CREATE ACCOUNT -->
+
+                <button
+                    type="submit"
+                    id="participantRegisterButton"
+                    class="participant-primary-button"
+                >
+                    Create Participant Account
+                </button>
+
+
+                <!-- SUCCESS ACTION -->
+
+                <div
+                    id="participantSuccessAction"
+                    class="participant-success-action"
+                    hidden
+                >
+
+                    <button
+                        type="button"
+                        id="participantContinueLoginButton"
+                        class="participant-primary-button"
+                    >
+                        Continue to Sign In
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+            <!-- =================================================
+                 FOOTER
+            ================================================== -->
+
+            <div class="participant-register-footer">
+
+                <span>
+                    Already have an account?
+                </span>
+
+                <a href="participant-login.html">
+                    Sign In
+                </a>
+
+            </div>
+
+
+            <div class="participant-security-note">
+
+                Your account details are securely managed by
+                the Event Management system.
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="../js/participant-auth.js?v=6"></script>
+
+</body>
+
+</html>

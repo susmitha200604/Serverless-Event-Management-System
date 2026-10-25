@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="View your registered events."
+    >
+
+    <title>My Registrations | Participant Portal</title>
+
+    <link
+        rel="stylesheet"
+        href="../../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/participant.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="participant-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="participant-sidebar">
+
+        <div class="participant-brand">
+
+            <div class="participant-brand-icon">
+                EM
+            </div>
+
+            <div>
+                <h2>Event Management</h2>
+                <span>Participant Portal</span>
+            </div>
+
+        </div>
+
+
+        <nav class="participant-navigation">
+
+            <a
+                href="participant-dashboard.html"
+                class="participant-nav-link"
+            >
+                <span class="participant-nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+
+            <a
+                href="participant-events.html"
+                class="participant-nav-link"
+            >
+                <span class="participant-nav-icon">▣</span>
+                <span>Events</span>
+            </a>
+
+
+            <a
+                href="participant-registrations.html"
+                class="participant-nav-link active"
+            >
+                <span class="participant-nav-icon">✓</span>
+                <span>My Registrations</span>
+            </a>
+
+
+            <a
+                href="participant-notifications.html"
+                class="participant-nav-link"
+            >
+                <span class="participant-nav-icon">♧</span>
+                <span>Notifications</span>
+            </a>
+
+        </nav>
+
+
+        <div class="participant-sidebar-bottom">
+
+            <button
+                type="button"
+                id="participantLogoutButton"
+                class="participant-logout-button"
+            >
+
+                <span class="participant-nav-icon">
+                    ↪
+                </span>
+
+                <span>Logout</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="participant-main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="participant-topbar">
+
+            <div>
+
+                <span class="participant-page-label">
+                    PARTICIPANT PORTAL
+                </span>
+
+                <h1>
+                    My Registrations
+                </h1>
+
+            </div>
+
+
+            <div class="participant-user-area">
+
+                <a
+                    href="participant-notifications.html"
+                    class="participant-notification-button"
+                    aria-label="Notifications"
+                >
+                    ♧
+                </a>
+
+
+                <div
+                    id="participantAvatar"
+                    class="participant-user-avatar"
+                >
+                    P
+                </div>
+
+
+                <div class="participant-user-details">
+
+                    <strong id="participantTopName">
+                        Participant
+                    </strong>
+
+                    <span>
+                        Participant
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             REGISTRATION SUMMARY
+        ====================================================== -->
+
+        <section class="participant-registration-summary">
+
+            <div>
+
+                <span class="participant-registration-label">
+                    MY ACTIVITY
+                </span>
+
+                <h2>
+                    Registered Events
+                </h2>
+
+                <p>
+                    View and manage the events you have registered for.
+                </p>
+
+            </div>
+
+
+            <div class="participant-registration-total">
+
+                <span>
+                    TOTAL
+                </span>
+
+                <strong id="registrationCount">
+                    0
+                </strong>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             REGISTERED EVENTS
+        ====================================================== -->
+
+        <section class="participant-registration-section">
+
+
+            <div class="participant-section-heading">
+
+                <div>
+
+                    <h2>
+                        Your Registrations
+                    </h2>
+
+                    <p>
+                        Your confirmed event registrations.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="browseEventsButton"
+                    class="participant-primary-button participant-browse-button"
+                >
+                    Browse Events
+                </button>
+
+            </div>
+
+
+
+            <!-- REGISTRATION CARDS -->
+
+            <div
+                id="participantRegistrationsContainer"
+                class="participant-registrations-grid"
+            >
+
+                <div class="participant-events-loading">
+
+                    <div class="participant-loading-spinner"></div>
+
+                    <p>
+                        Loading registrations...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EMPTY STATE -->
+
+            <div
+                id="noRegistrationsMessage"
+                class="participant-registrations-empty"
+                hidden
+            >
+
+                <div class="participant-registration-empty-icon">
+                    ✓
+                </div>
+
+                <h3>
+                    No Registrations Yet
+                </h3>
+
+                <p>
+                    You have not registered for any events yet.
+                </p>
+
+                <button
+                    type="button"
+                    id="emptyBrowseEventsButton"
+                    class="participant-primary-button participant-browse-button"
+                >
+                    Browse Events
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<script src="../js/participant-registrations.js?v=2"></script>
+</body>
+
+</html>

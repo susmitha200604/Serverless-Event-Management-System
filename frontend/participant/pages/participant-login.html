@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Participant login for the Serverless Event Management System."
+    >
+
+    <title>
+        Participant Login | Event Management System
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="../../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/participant.css"
+    >
+
+</head>
+
+
+<body>
+
+    <main class="participant-auth-page">
+
+        <section class="participant-auth-card">
+
+            <div class="participant-auth-content">
+
+                <span class="participant-auth-label">
+                    PARTICIPANT ACCESS
+                </span>
+
+                <h1>
+                    Participant Login
+                </h1>
+
+                <p class="participant-auth-description">
+                    Sign in to register for events and manage your participation.
+                </p>
+
+
+                <form
+                    id="participantLoginForm"
+                    autocomplete="on"
+                >
+
+                    <!-- EMAIL -->
+
+                    <div class="participant-form-group">
+
+                        <label for="participantEmailInput">
+                            Participant Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="participantEmailInput"
+                            name="participantEmail"
+                            placeholder="Enter your email address"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="participant-form-group">
+
+                        <label for="participantPasswordInput">
+                            Password
+                        </label>
+
+                        <div class="participant-password-wrapper">
+
+                            <input
+                                type="password"
+                                id="participantPasswordInput"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="participantPasswordToggle"
+                                class="participant-password-toggle"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button
+                        type="submit"
+                        id="participantLoginButton"
+                        class="participant-primary-button"
+                    >
+                        Participant Sign In
+                    </button>
+
+
+                    <!-- MESSAGE -->
+
+                    <p
+                        id="participantLoginMessage"
+                        class="participant-message"
+                        hidden
+                    ></p>
+
+                </form>
+
+
+                <!-- FOOTER -->
+
+                <div class="participant-auth-footer">
+
+                    <p>
+                        Don't have an account?
+                        <a href="participant-register.html">
+                            Create an account
+                        </a>
+                    </p>
+
+                    <a
+                        href="../../index.html"
+                        class="participant-back-link"
+                    >
+                        ← Back to Home
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="../js/participant-login.js"></script>
+
+
+</body>
+
+</html>

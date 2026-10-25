@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Create your participant account for VEDHA 2026."
+    >
+
+    <title>
+        Create Account | VEDHA 2026
+    </title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body class="auth-page">
+
+
+    <!-- =========================
+         NAVIGATION
+         ========================= -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <a
+                href="index.html"
+                class="brand"
+            >
+
+                <span class="brand-icon">
+                    V
+                </span>
+
+                <span>
+                    VEDHA 2026
+                </span>
+
+            </a>
+
+
+            <nav class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="events.html">
+                    Events
+                </a>
+
+                <a href="portal.html">
+                    Login
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         REGISTRATION
+         ========================= -->
+
+    <main class="auth-main">
+
+        <div class="auth-container">
+
+            <div class="auth-card registration-card-main">
+
+
+                <!-- Header -->
+
+                <div class="auth-header">
+
+                    <span class="eyebrow">
+                        VEDHA 2026
+                    </span>
+
+                    <h1>
+                        Create Participant Account
+                    </h1>
+
+                    <p>
+                        Register once and participate in
+                        multiple fest events.
+                    </p>
+
+                </div>
+
+
+
+                <!-- Registration Form -->
+
+                <form
+                    id="registerForm"
+                    class="auth-form"
+                    novalidate
+                >
+
+
+                    <!-- Full Name -->
+
+                    <div class="form-group">
+
+                        <label for="registerName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registerName"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                        <small
+                            class="form-error"
+                            id="registerNameError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <!-- Email -->
+
+                    <div class="form-group">
+
+                        <label for="registerEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <small
+                            class="form-error"
+                            id="registerEmailError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <!-- Phone -->
+
+                    <div class="form-group">
+
+                        <label for="registerPhone">
+                            Mobile Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="registerPhone"
+                            name="phone"
+                            placeholder="Enter 10-digit mobile number"
+                            autocomplete="tel"
+                            maxlength="10"
+                            required
+                        >
+
+                        <small
+                            class="form-error"
+                            id="registerPhoneError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <!-- College -->
+
+                    <div class="form-group">
+
+                        <label for="registerCollege">
+                            College / Institution
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registerCollege"
+                            name="college"
+                            placeholder="Enter your college name"
+                            required
+                        >
+
+                        <small
+                            class="form-error"
+                            id="registerCollegeError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <!-- Department + Year -->
+
+                    <div class="form-row">
+
+
+                        <div class="form-group">
+
+                            <label for="registerDepartment">
+                                Department
+                            </label>
+
+                            <select
+                                id="registerDepartment"
+                                name="department"
+                                required
+                            >
+
+                                <option value="">
+                                    Select department
+                                </option>
+
+                                <option value="CSE">
+                                    Computer Science & Engineering
+                                </option>
+
+                                <option value="AIML">
+                                    Artificial Intelligence & ML
+                                </option>
+
+                                <option value="DS">
+                                    Data Science
+                                </option>
+
+                                <option value="ECE">
+                                    Electronics & Communication
+                                </option>
+
+                                <option value="EEE">
+                                    Electrical & Electronics
+                                </option>
+
+                                <option value="MECH">
+                                    Mechanical
+                                </option>
+
+                                <option value="CIVIL">
+                                    Civil
+                                </option>
+
+                                <option value="OTHER">
+                                    Other
+                                </option>
+
+                            </select>
+
+                            <small
+                                class="form-error"
+                                id="registerDepartmentError"
+                            ></small>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="registerYear">
+                                Year of Study
+                            </label>
+
+                            <select
+                                id="registerYear"
+                                name="year"
+                                required
+                            >
+
+                                <option value="">
+                                    Select year
+                                </option>
+
+                                <option value="1">
+                                    1st Year
+                                </option>
+
+                                <option value="2">
+                                    2nd Year
+                                </option>
+
+                                <option value="3">
+                                    3rd Year
+                                </option>
+
+                                <option value="4">
+                                    4th Year
+                                </option>
+
+                            </select>
+
+                            <small
+                                class="form-error"
+                                id="registerYearError"
+                            ></small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Password -->
+
+                    <div class="form-group">
+
+                        <label for="registerPassword">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                name="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="registerPasswordToggle"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                        <small
+                            class="form-hint"
+                        >
+                            Use at least 8 characters.
+                        </small>
+
+                        <small
+                            class="form-error"
+                            id="registerPasswordError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <!-- Confirm Password -->
+
+                    <div class="form-group">
+
+                        <label for="registerConfirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="registerConfirmPassword"
+                                name="confirmPassword"
+                                placeholder="Re-enter your password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="registerConfirmPasswordToggle"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                        <small
+                            class="form-error"
+                            id="registerConfirmPasswordError"
+                        ></small>
+
+                    </div>
+
+
+
+                    <!-- Terms -->
+
+                    <div class="checkbox-group">
+
+                        <input
+                            type="checkbox"
+                            id="registerTerms"
+                            required
+                        >
+
+                        <label for="registerTerms">
+
+                            I agree to the
+                            <a href="#">
+                                Terms and Conditions
+                            </a>
+                            and event participation guidelines.
+
+                        </label>
+
+                    </div>
+
+                    <small
+                        class="form-error"
+                        id="registerTermsError"
+                    ></small>
+
+
+
+                    <!-- Message -->
+
+                    <div
+                        id="registerMessage"
+                        class="auth-message"
+                        hidden
+                        role="alert"
+                    ></div>
+
+
+
+                    <!-- Submit -->
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary auth-submit"
+                        id="registerButton"
+                    >
+
+                        Create Participant Account
+
+                    </button>
+
+                </form>
+
+
+
+                <!-- Footer -->
+
+                <div class="auth-footer">
+
+                    <p>
+
+                        Already have an account?
+
+                        <a href="participant-login.html">
+                            Sign in
+                        </a>
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="footer-bottom">
+
+            © 2026 VEDHA 2026. All rights reserved.
+
+        </div>
+
+    </footer>
+
+
+
+    <script src="js/register.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore all 11 events across technical, cultural, creative, fun and games, sports, and literary categories at VEDA 2026.">
+<title>Explore Events | VEDA 2026</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.events-page {
+    --event-bg:#f5f7ff;
+    --event-primary:#5546e8;
+    --event-dark:#171b3b;
+    --event-muted:#69708b;
+    background:var(--event-bg);
+    color:var(--event-dark);
+}
+.events-page main { min-height:70vh; }
+.events-page .events-hero {
+    padding:65px 20px 48px;
+    color:white;
+    background:linear-gradient(125deg,#171b3b,#3736a5 58%,#7654ed);
+}
+.events-page .events-hero .container,
+.events-page .event-explorer .container {
+    width:min(1180px,100%);
+    margin:0 auto;
+}
+.events-page .eyebrow {
+    display:inline-block;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
+    color:#a9a5ff;
+}
+.events-page .events-hero h1 {
+    margin:15px 0;
+    color:white;
+    font-size:clamp(36px,5vw,58px);
+    line-height:1.1;
+}
+.events-page .events-hero p {
+    max-width:700px;
+    color:#e1e5ff;
+    line-height:1.8;
+}
+.events-page .events-summary {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px;
+    margin-top:30px;
+}
+.events-page .events-summary > div {
+    padding:19px;
+    border:1px solid #ffffff25;
+    border-radius:15px;
+    background:#ffffff12;
+}
+.events-page .events-summary strong {
+    display:block;
+    font-size:27px;
+    color:white;
+}
+.events-page .events-summary span {
+    display:block;
+    margin-top:5px;
+    font-size:12px;
+    color:#e0e2ff;
+}
+.events-page .event-explorer { padding:38px 20px 70px; }
+.events-page .event-controls {
+    display:grid;
+    grid-template-columns:minmax(220px,1fr) 190px 210px;
+    gap:14px;
+    padding:18px;
+    background:white;
+    border:1px solid #e7e9f5;
+    border-radius:18px;
+    box-shadow:0 10px 35px #22265b0a;
+}
+.events-page .event-search {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 13px;
+    border:1px solid #e0e3f0;
+    border-radius:10px;
+    min-width:0;
+}
+.events-page .event-search input {
+    width:100%;
+    min-width:0;
+    padding:13px 0;
+    border:0;
+    outline:none;
+    background:transparent;
+    font:inherit;
+}
+.events-page .filter-group {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+.events-page .filter-group label {
+    font-size:12px;
+    font-weight:700;
+    color:var(--event-muted);
+}
+.events-page .filter-group select {
+    width:100%;
+    padding:12px 10px;
+    border:1px solid #e0e3f0;
+    border-radius:10px;
+    background:white;
+    color:#242746;
+    font:inherit;
+}
+.events-page .event-results-header {
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    gap:16px;
+    margin:40px 0 22px;
+}
+.events-page .event-results-header h2 {
+    margin:7px 0 0;
+    font-size:28px;
+}
+.events-page .event-count {
+    white-space:nowrap;
+    padding:9px 14px;
+    border-radius:30px;
+    background:#e8e7ff;
+    color:#4739c8;
+    font-size:13px;
+    font-weight:800;
+}
+.events-page .event-day-section { margin:32px 0 42px; }
+.events-page .event-day-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    margin-bottom:18px;
+    padding:18px 22px;
+    background:white;
+    border:1px solid #e6e8f4;
+    border-radius:15px;
+}
+.events-page .day-label {
+    color:#5747e8;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:1.5px;
+}
+.events-page .event-day-header h2 {
+    margin:7px 0 0;
+    font-size:19px;
+}
+.events-page .event-day-header > span {
+    color:#777c99;
+    font-size:12px;
+    font-weight:800;
+}
+.events-page .event-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+}
+.events-page .event-card {
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    background:white;
+    border:1px solid #e6e8f4;
+    border-radius:17px;
+    box-shadow:0 8px 25px #24275b08;
+    transition:transform .2s ease,box-shadow .2s ease;
+}
+.events-page .event-card:hover {
+    transform:translateY(-3px);
+    box-shadow:0 15px 32px #24275b12;
+}
+.events-page .event-card-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:19px 20px 0;
+}
+.events-page .event-category {
+    display:inline-block;
+    padding:7px 10px;
+    border-radius:7px;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:.8px;
+}
+.events-page .event-category.technical { background:#e7f0ff;color:#245cc2; }
+.events-page .event-category.creative { background:#f0eaff;color:#7040c6; }
+.events-page .event-category.literary { background:#e4f8ed;color:#197348; }
+.events-page .event-category.fun { background:#fff1d8;color:#a4650b; }
+.events-page .event-category.cultural { background:#ffe7ef;color:#b42d63; }
+.events-page .event-category.sports { background:#e0f7fa;color:#087989; }
+.events-page .event-open {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:#138451;
+    font-size:12px;
+    font-weight:800;
+}
+.events-page .event-open::before {
+    content:"";
+    width:7px;
+    height:7px;
+    background:#20b878;
+    border-radius:50%;
+}
+.events-page .event-closed {
+    color:#bd3549;
+}
+.events-page .event-closed::before {
+    background:#d94b60;
+}
+.events-page .event-card-body {
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    padding:14px 20px 20px;
+}
+.events-page .event-card h3 {
+    margin:4px 0 9px;
+    color:#202342;
+    font-size:22px;
+}
+.events-page .event-card p {
+    margin:0 0 18px;
+    color:#69708b;
+    line-height:1.7;
+    font-size:14px;
+}
+.events-page .event-details {
+    display:grid;
+    gap:10px;
+    padding:14px;
+    background:#f7f8fd;
+    border-radius:11px;
+    color:#525975;
+    font-size:12px;
+}
+.events-page .event-capacity {
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:16px;
+    color:#626986;
+    font-size:12px;
+}
+.events-page .event-capacity strong { color:#34395c; }
+.events-page .event-card-footer {
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+.events-page .event-card-footer a,
+.events-page .event-card-footer span {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:43px;
+    padding:10px 13px;
+    border-radius:9px;
+    text-align:center;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:800;
+}
+.events-page .event-details-link {
+    flex:1;
+    color:#5144d5;
+    border:1px solid #dcd9ff;
+    background:white;
+}
+.events-page .event-details-link:hover { background:#f0efff; }
+.events-page .event-register-button {
+    flex:1;
+    color:white;
+    background:#5748e8;
+    border:1px solid #5748e8;
+}
+.events-page .event-register-button:hover { background:#4032c8; }
+.events-page .event-register-closed {
+    flex:1;
+    color:#a83243;
+    background:#fff0f2;
+    border:1px solid #f3cbd1;
+}
+.events-page .no-events {
+    padding:40px 20px;
+    border:1px dashed #cdd0e4;
+    border-radius:15px;
+    text-align:center;
+    color:#69708b;
+    background:white;
+}
+.events-page .events-reset {
+    margin-top:14px;
+    padding:9px 15px;
+    border:0;
+    border-radius:8px;
+    background:#e9e7ff;
+    color:#493bcb;
+    font-weight:800;
+    cursor:pointer;
+}
+@media(max-width:760px) {
+    .events-page .events-hero { padding:48px 18px 38px; }
+    .events-page .events-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .events-page .event-controls { grid-template-columns:1fr 1fr; }
+    .events-page .event-search { grid-column:1/-1;min-height:46px; }
+    .events-page .event-grid { grid-template-columns:1fr; }
+}
+@media(max-width:430px) {
+    .events-page .event-controls { grid-template-columns:1fr; }
+    .events-page .event-search { grid-column:auto; }
+    .events-page .event-day-header { align-items:flex-start; }
+    .events-page .event-day-header > span { display:none; }
+    .events-page .event-results-header h2 { font-size:23px; }
+    .events-page .event-card-footer { flex-direction:column; }
+   
+}
+/* Hide filtered events and empty day sections */
+.events-page .event-card[hidden],
+.events-page .event-day-section[hidden],
+.events-page #noEvents[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body class="events-page">
+
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">V</span>
+            <span>VEDA 2026</span>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="events.html" class="active">Events</a>
+            <a href="index.html#about">About</a>
+            <a href="portal.html" class="nav-login">Login</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+<section class="events-hero">
+    <div class="container">
+        <span class="eyebrow">VEDA 2026 · ANNUAL COLLEGE FEST</span>
+        <h1>Explore the Events</h1>
+        <p>Explore technical, creative, literary and fun events happening across two days of VEDA 2026. Search for an event and discover its schedule, venue and registration status.</p>
+        <div class="events-summary">
+            <div><strong>11</strong><span>Total Events</span></div>
+            <div><strong>02</strong><span>Fest Days</span></div>
+            <div><strong>06</strong><span>Available Categories</span></div>
+            <div><strong>705</strong><span>Total Capacity</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="event-explorer">
+<div class="container">
+
+    <div class="event-controls">
+        <div class="event-search">
+            <span aria-hidden="true">🔎</span>
+            <input type="search" id="eventSearch"
+                placeholder="Search event, venue or organizer..."
+                aria-label="Search by event name, venue or organizer">
+        </div>
+
+        <div class="filter-group">
+            <label for="dayFilter">Filter by day</label>
+            <select id="dayFilter">
+                <option value="all">All Days</option>
+                <option value="day1">Day 1 · 10 Oct</option>
+                <option value="day2">Day 2 · 11 Oct</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="categoryFilter">Filter by category</label>
+            
+<select id="categoryFilter">
+    <option value="all">All Categories</option>
+    <option value="technical">Technical</option>
+    <option value="cultural">Cultural</option>
+    <option value="creative">Creative</option>
+    <option value="fun">Fun &amp; Games</option>
+    <option value="sports">Sports</option>
+    <option value="literary">Literary</option>
+</select>
+
+        </div>
+    </div>
+
+    <div class="event-results-header">
+        <div>
+            <span class="eyebrow">EVENT SCHEDULE</span>
+            <h2 id="eventResultsTitle">All Events</h2>
+        </div>
+        <span id="eventCount" class="event-count">11 Events</span>
+    </div>
+
+    <div id="eventList">
+
+        <!-- DAY 1: 10 OCTOBER 2026 -->
+        <section class="event-day-section" data-day-section="day1">
+            <div class="event-day-header">
+                <div>
+                    <span class="day-label">DAY 01</span>
+                    <h2>Saturday, 10 October 2026</h2>
+                </div>
+                <span>VEDA 2026</span>
+            </div>
+
+            <div class="event-grid">
+
+                <article class="event-card" data-day="day1" data-category="technical"
+                    data-name="Tech Quiz" data-search="tech quiz aditya university ds block seminar hall department of ds">
+                    <div class="event-card-top">
+                        <span class="event-category technical">TECHNICAL</span>
+                        <span class="event-open">Open</span>
+                    </div>
+                    <div class="event-card-body">
+                        <h3>Tech Quiz</h3>
+                        <p>Test your knowledge of programming, technology, computer science and emerging innovations.</p>
+                        <div class="event-details">
+                            <span>📅 10 Oct 2026</span>
+                            <span>🕐 1:00 AM – 3:00 AM</span>
+                            <span>📍 Aditya University, DS Block, Seminar Hall</span>
+                            <span>🏢 Department of DS</span>
+                            <span>⏳ Registration Deadline: 09 Oct 2026</span>
+                        </div>
+                        <div class="event-capacity">
+                            <span>Registration Open</span><strong>Capacity: 100</strong>
+                        </div>
+                        <div class="event-card-footer">
+                            <a href="event-details.html?event=tech-quiz" class="event-details-link">View Details</a>
+                            <a href="portal.html" class="event-register-button">Register</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-day="day1" data-category="technical"
+                    data-name="Circuit Challenge" data-search="circuit challenge aditya university cv raman bhavan department of eee">
+                    <div class="event-card-top">
+                        <span class="event-category technical">TECHNICAL</span>
+                        <span class="event-open">Open</span>
+                    </div>
+                    <div class="event-card-body">
+                        <h3>Circuit Challenge</h3>
+                        <p>Test your electrical and electronics skills by designing and troubleshooting practical circuits.</p>
+                        <div class="event-details">
+                            <span>📅 10 Oct 2026</span>
+                            <span>🕐 10:00 AM – 1:00 AM</span>
+                            <span>📍 Aditya University, CV Raman Bhavan</span>
+                            <span>🏢 Department of EEE</span>
+                            <span>⏳ Registration Deadline: 09 Oct 2026</span>
+                        </div>
+                        <div class="event-capacity">
+                            <span>Registration Open</span><strong>Capacity: 50</strong>
+                        </div>
+                        <div class="event-card-footer">
+                            <a href="event-details.html?event=circuit-challenge" class="event-details-link">View Details</a>
+                            <a href="portal.html" class="event-register-button">Register</a>
+                        </div>
+                    </div>
+                </article>
+<article class="event-card" data-day="day1" data-category="literary"
+                    data-name="Debate Competition" data-search="debate competition aditya university bgb room 208 literary club">
+                    <div class="event-card-top">
+                        <span class="event-category literary">LITERARY</span>
+                        <span class="event-closed">● Closed</span>
+                    </div>
+                    <div class="event-card-body">
+                        <h3>Debate Competition</h3>
+                        <p>Express your ideas, build strong arguments and engage in an exciting debate on current topics.</p>
+                        <div class="event-details">
+                            <span>📅 10 Oct 2026</span>
+                            <span>🕐 9:30 AM – 11:00 AM</span>
+                            <span>📍 Aditya University, BGB Room No: 208</span>
+                            <span>🏢 Literary Club</span>
+                            <span>⏳ Registration Deadline: 09 Oct 2026</span>
+                        </div>
+                        <div class="event-capacity">
+                            <span>Registration Closed</span><strong>Capacity: 50</strong>
+                        </div>
+                        <div class="event-card-footer">
+                            <a href="event-details.html?event=debate-competition" class="event-details-link">View Details</a>
+                            <span class="event-register-closed">Registration Closed</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-day="day1" data-category="technical"
+                    data-name="AI Innovation Challenge" data-search="ai innovation challenge aditya university ramanujan bhavan 111 department of cse">
+                    <div class="event-card-top">
+                        <span class="event-category technical">TECHNICAL</span>
+                        <span class="event-open">Open</span>
+                    </div>
+                    <div class="event-card-body">
+                        <h3>AI Innovation Challenge</h3>
+                        <p>Develop and present an innovative AI-based solution to a real-world problem.</p>
+                        <div class="event-details">
+                            <span>📅 10 Oct 2026</span>
+                            <span>🕐 1:00 AM – 4:00 AM</span>
+                            <span>📍 Aditya University, Ramanujan Bhavan - 111</span>
+                            <span>🏢 Department of CSE</span>
+                            <span>⏳ Registration Deadline: 09 Oct 2026</span>
+                        </div>
+                        <div class="event-capacity">
+                            <span>Registration Open</span><strong>Capacity: 66</strong>
+                        </div>
+                        <div class="event-card-footer">
+                            <a href="event-details.html?event=ai-innovation-challenge" class="event-details-link">View Details</a>
+                            <a href="portal.html" class="event-register-button">Register</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-day="day1" data-category="creative"
+                    data-name="PPT Presentation" data-search="ppt presentation aditya university main block seminar hall department of aiml">
+                    <div class="event-card-top">
+                        <span class="event-category creative">CREATIVE</span>
+                        <span class="event-open">Open</span>
+                    </div>
+                    <div class="event-card-body">
+                        <h3>PPT Presentation</h3>
+                        <p>Present innovative ideas, solutions and concepts before a panel of judges.</p>
+                        <div class="event-details">
+                            <span>📅 10 Oct 2026</span>
+                            <span>🕐 11:00 AM – 1:00 AM</span>
+                            <span>📍 Aditya University, Main Block, Seminar Hall</span>
+                            <span>🏢 Department of AIML</span>
+                            <span>⏳ Registration Deadline: 09 Oct 2026</span>
+                        </div>
+                        <div class="event-capacity">
+                            <span>Registration Open</span><strong>Capacity: 60</strong>
+                        </div>
+                        <div class="event-card-footer">
+                            <a href="event-details.html?event=ppt-presentation" class="event-details-link">View Details</a>
+                            <a href="portal.html" class="event-register-button">Register</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-day="day1" data-category="creative"
+                    data-name="Poster Design Challenge" data-search="poster design challenge aditya university bb room 211 creative arts club">
+                    <div class="event-card-top">
+                        <span class="event-category creative">CREATIVE</span>
+                        <span class="event-open">Open</span>
+                    </div>
+                    <div class="event-card-body">
+                        <h3>Poster Design Challenge</h3>
+                        <p>Showcase creativity by designing an original poster based on a given theme.</p>
+                        <div class="event-details">
+                            <span>📅 10 Oct 2026</span>
+                            <span>🕐 2:00 AM – 4:00 AM</span>
+                            <span>📍 Aditya University, BB Room No: 211</span>
+                            <span>🏢 Creative Arts Club</span>
+                            <span>⏳ Registration Deadline: 09 Oct 2026</span>
+                        </div>
+                        <div class="event-capacity">
+                            <span>Registration Open</span><strong>Capacity: 60</strong>
+                        </div>
+                        <div class="event-card-footer">
+                            <a href="event-details.html?event=poster-design-challenge" class="event-details-link">View Details</a>
+                            <a href="portal.html" class="event-register-button">Register</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-day="day1" data-category="technical"
+                    data-name="Code Sprint 2026" data-search="code sprint 2026 aditya university rtb seminar hall department of cse">
+                    <div class="event-card-top">
+                        <span class="event-category technical">TECHNICAL</span>
+                        <span class="event-closed">● Closed</span>
+                    </div>
+                    <div class="event-card-body">
+                        <h3>Code Sprint 2026</h3>
+                        <p>A coding competition where participants solve programming challenges and showcase their problem-solving skills.</p>
+                        <div class="event-details">
+                            <span>📅 10 Oct 2026</span>
+                            <span>🕐 10:00 AM – 4:00 AM</span>
+                            <span>📍 Aditya University, RTB, Seminar Hall</span>
+                            <span>🏢 Department of CSE</span>
+                            <span>⏳ Registration Deadline: 09 Oct 2026</span>
+                        </div>
+                        <div class="event-capacity">
+                            <span>Registration Closed</span><strong>Capacity: 100</strong>
+                        </div>
+                        <div class="event-card-footer">
+                            <a href="event-details.html?event=code-sprint-2026" class="event-details-link">View Details</a>
+                            <span class="event-register-closed">Registration Closed</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- DAY 2: 11 OCTOBER 2026 -->
+        <section class="event-day-section" data-day-section="day2">
+            <div class="event-day-header">
+                <div>
+                    <span class="day-label">DAY 02</span>
+                    <h2>Sunday, 11 October 2026</h2>
+                </div>
+                <span>VEDA 2026</span>
+            </div>
+
+            <div class="event-grid">
+
+                <article class="event-card" data-day="day2" data-category="creative"
+                    data-name="Web Design Challenge" data-search="web design challenge aditya university james watt bhavan department of cse">
+                    <div class="event-card-top">
+                        <span class="event-category creative">CREATIVE</span>
+                        <span class="event-open">Open</span>
+                    </div>
+                    <div class="event-card-body">
+                        <h3>Web Design Challenge</h3>
+                        <p>Design and develop a creative responsive website based on a given theme within a limited time.</p>
+                        <div class="event-details">
+                            <span>📅 11 Oct 2026</span>
+                            <span>🕐 10:00 AM – 4:00 AM</span>
+                            <span>📍 Aditya University, James Watt Bhavan</span>
+                            <span>🏢 Department of CSE</span>
+                            <span>⏳ Registration Deadline: 09 Oct 2026</span>
+                        </div>
+                        <div class="event-capacity">
+                            <span>Registration Open</span><strong>Capacity: 56</strong>
+                        </div>
+                        <div class="event-card-footer">
+                            <a href="event-details.html?event=web-design-challenge" class="event-details-link">View Details</a>
+                            <a href="portal.html" class="event-register-button">Register</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-day="day2" data-category="fun"
+                    data-name="Treasure Hunt" data-search="treasure hunt aditya university cotton bhavan department of ece">
+                    <div class="event-card-top">
+                        <span class="event-category fun">FUN &amp; GAMES</span>
+                        <span class="event-open">Open</span>
+                    </div>
+                    <div class="event-card-body">
+                        <h3>Treasure Hunt</h3>
+                        <p>Solve clues, complete challenges and race against time in an exciting campus adventure.</p>
+                        <div class="event-details">
+                            <span>📅 11 Oct 2026</span>
+                            <span>🕐 10:00 AM – 12:00 PM</span>
+                            <span>📍 Aditya University, Cotton Bhavan</span>
+                            <span>🏢 Department of ECE</span>
+                            <span>⏳ Registration Deadline: 10 Oct 2026</span>
+                        </div>
+                        <div class="event-capacity">
+                            <span>Registration Open</span><strong>Capacity: 76</strong>
+                        </div>
+                        <div class="event-card-footer">
+                            <a href="event-details.html?event=treasure-hunt" class="event-details-link">View Details</a>
+                            <a href="portal.html" class="event-register-button">Register</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-day="day2" data-category="creative"
+                    data-name="Photography Contest 2026" data-search="photography contest 2026 aditya university main auditorium department of cse">
+                    <div class="event-card-top">
+                        <span class="event-category creative">CREATIVE</span>
+                        <span class="event-open">Open</span>
+                    </div>
+                    <div class="event-card-body">
+                        <h3>Photography Contest 2026</h3>
+                        <p>A creative photography competition for students to showcase their photography skills.</p>
+                        <div class="event-details">
+                            <span>📅 11 Oct 2026</span>
+                            <span>🕐 11:00 AM – 2:00 AM</span>
+                            <span>📍 Aditya University, Main Auditorium</span>
+                            <span>🏢 Department of CSE</span>
+                            <span>⏳ Registration Deadline: 09 Oct 2026</span>
+                        </div>
+                        <div class="event-capacity">
+                            <span>Registration Open</span><strong>Capacity: 60</strong>
+                        </div>
+                        <div class="event-card-footer">
+                            <a href="event-details.html?event=photography-contest-2026" class="event-details-link">View Details</a>
+                            <a href="portal.html" class="event-register-button">Register</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card" data-day="day2" data-category="fun"
+                    data-name="Go-Karting Challenge" data-search="go-karting challenge aditya university klb department of mechanical engineering">
+                    <div class="event-card-top">
+                        <span class="event-category fun">FUN &amp; GAMES</span>
+                        <span class="event-open">Open</span>
+                    </div>
+                    <div class="event-card-body">
+                        <h3>Go-Karting Challenge</h3>
+                        <p>Experience speed, control and competition in an exciting go-karting challenge designed for students.</p>
+                        <div class="event-details">
+                            <span>📅 11 Oct 2026</span>
+                            <span>🕐 10:00 AM – 12:00 PM</span>
+                            <span>📍 Aditya University, KLB</span>
+                            <span>🏢 Department of Mechanical Engineering</span>
+                            <span>⏳ Registration Deadline: 10 Oct 2026</span>
+                        </div>
+                        <div class="event-capacity">
+                            <span>Registration Open</span><strong>Capacity: 27</strong>
+                        </div>
+                        <div class="event-card-footer">
+                            <a href="event-details.html?event=go-karting-challenge" class="event-details-link">View Details</a>
+                            <a href="portal.html" class="event-register-button">Register</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </div>
+
+    <div id="noEvents" class="no-events" hidden>
+        <h3>No events found</h3>
+        <p>Try another search term or change the selected filters.</p>
+        <button type="button" id="resetFiltersEmpty" class="events-reset">
+    Clear Filters
+</button>
+    </div>
+
+</div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 VEDA 2026 · Annual College Fest</p>
+    </div>
+</footer>
+
+<script src="js/events.js"></script>
+
+</body>
+</html>

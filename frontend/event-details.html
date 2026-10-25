@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Event details for VEDA 2026 Annual College Fest.">
+    <title>Event Details | VEDA 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .event-detail-page-extra {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .event-detail-page-extra > div {
+            padding: 14px;
+            background: #f5f6fc;
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+        .event-detail-page-extra small,
+        .event-detail-page-extra strong {
+            display: block;
+        }
+        .event-detail-page-extra small {
+            color: #69708b;
+            margin-bottom: 6px;
+        }
+        #eventStatus.status-closed {
+            color: #bd3549;
+        }
+        #eventStatus.status-open {
+            color: #138451;
+        }
+        #eventRegistrationButton.registration-disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        @media (max-width: 520px) {
+            .event-detail-page-extra {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="event-details-page">
+
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">V</span>
+            <span>VEDA 2026</span>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="events.html" class="active">Events</a>
+            <a href="index.html#about">About</a>
+            <a href="portal.html" class="nav-login">Login</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="event-detail-hero">
+        <div class="container">
+
+            <a href="events.html" class="back-link">← Back to Events</a>
+
+            <div class="event-detail-layout">
+
+                <div class="event-detail-main">
+                    <span id="eventCategory" class="event-category technical">TECHNICAL</span>
+
+                    <h1 id="eventTitle">Loading event...</h1>
+
+                    <p id="eventDescription" class="event-detail-description">
+                        Event information will appear here.
+                    </p>
+
+                    <div class="event-detail-info">
+                        <div class="detail-info-item">
+                            <span>📅</span>
+                            <div>
+                                <small>Date</small>
+                                <strong id="eventDate">Loading...</strong>
+                            </div>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>🕘</span>
+                            <div>
+                                <small>Time</small>
+                                <strong id="eventTime">Loading...</strong>
+                            </div>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>📍</span>
+                            <div>
+                                <small>Venue</small>
+                                <strong id="eventVenue">Loading...</strong>
+                            </div>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>🏷️</span>
+                            <div>
+                                <small>Category</small>
+                                <strong id="eventCategoryText">Loading...</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-detail-page-extra">
+                        <div>
+                            <small>🏢 Organizer</small>
+                            <strong id="eventOrganizer">Loading...</strong>
+                        </div>
+                        <div>
+                            <small>👥 Total Capacity</small>
+                            <strong id="eventCapacity">Loading...</strong>
+                        </div>
+                        <div>
+                            <small>⏳ Registration Deadline</small>
+                            <strong id="eventDeadline">Loading...</strong>
+                        </div>
+                        <div>
+                            <small>● Registration Status</small>
+                            <strong id="eventStatus">Loading...</strong>
+                        </div>
+                    </div>
+
+                    <section class="event-detail-section">
+                        <h2>About the Event</h2>
+                        <p id="eventAbout">Event details will appear here.</p>
+                    </section>
+
+                    <section class="event-detail-section">
+                        <h2>Event Guidelines</h2>
+                        <ul id="eventRules">
+                            <li>Read the event instructions before participating.</li>
+                            <li>Follow the instructions given by the organizers.</li>
+                            <li>Report to the venue according to the event schedule.</li>
+                            <li>Follow the rules and maintain proper conduct.</li>
+                        </ul>
+                    </section>
+                </div>
+
+                <aside class="event-registration-card">
+                    <span id="registrationBadge" class="event-open">REGISTRATION OPEN</span>
+
+                    <h2 id="registrationHeading">Ready to participate?</h2>
+
+                    <p id="registrationDescription">
+                        Register for this event and become a part of VEDA 2026.
+                    </p>
+
+                    <div class="registration-detail">
+                        <span>📅</span>
+                        <div>
+                            <small>Registration Deadline</small>
+                            <strong id="registrationDeadline">Loading...</strong>
+                        </div>
+                    </div>
+
+                    <div class="registration-detail">
+                        <span>🎓</span>
+                        <div>
+                            <small>Eligibility</small>
+                            <strong>College Students</strong>
+                        </div>
+                    </div>
+
+                    <a
+                        href="participant/pages/participant-login.html"
+                        id="eventRegistrationButton"
+                        class="event-register-button">
+                        Register for Event
+                    </a>
+
+                    <p id="registrationNote" class="registration-note">
+                        Login or create a participant account to continue registration.
+                    </p>
+                </aside>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <div>
+            <h3>VEDA 2026</h3>
+            <p>Annual College Fest</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="events.html">Events</a>
+            <a href="index.html#about">About</a>
+            <a href="portal.html">Login</a>
+        </div>
+    </div>
+    <div class="footer-bottom">© 2026 VEDA 2026. All rights reserved.</div>
+</footer>
+
+<script src="js/event-details.js"></script>
+</body>
+</html>

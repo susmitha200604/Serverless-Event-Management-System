@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Participant profile for the Event Management System."
+    >
+
+    <title>My Profile | Event Management System</title>
+
+    <link
+        rel="stylesheet"
+        href="../../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/participant.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="participant-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="participant-sidebar">
+
+        <div class="participant-brand">
+
+            <div class="participant-brand-icon">
+                EM
+            </div>
+
+            <div>
+
+                <h2>
+                    Event Management
+                </h2>
+
+                <span>
+                    Participant Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="participant-navigation">
+
+            <a
+                href="participant-dashboard.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a
+                href="participant-events.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ▣
+                </span>
+
+                <span>
+                    Events
+                </span>
+
+            </a>
+
+
+            <a
+                href="participant-registrations.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ✓
+                </span>
+
+                <span>
+                    My Registrations
+                </span>
+
+            </a>
+
+
+            <a
+                href="participant-profile.html"
+                class="participant-nav-link active"
+            >
+
+                <span class="participant-nav-icon">
+                    ◉
+                </span>
+
+                <span>
+                    Profile
+                </span>
+
+            </a>
+
+
+            <a
+                href="participant-notifications.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ♧
+                </span>
+
+                <span>
+                    Notifications
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="participant-sidebar-bottom">
+
+            <button
+                type="button"
+                id="participantLogoutButton"
+                class="participant-logout-button"
+            >
+
+                <span class="participant-nav-icon">
+                    ↪
+                </span>
+
+                <span>
+                    Logout
+                </span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="participant-main">
+
+
+        <!-- =================================================
+             TOP BAR
+        ================================================== -->
+
+        <header class="participant-topbar">
+
+            <div>
+
+                <span class="participant-page-label">
+                    PARTICIPANT PORTAL
+                </span>
+
+                <h1>
+                    My Profile
+                </h1>
+
+            </div>
+
+
+            <div class="participant-user-area">
+
+                <a
+                    href="participant-notifications.html"
+                    class="participant-notification-button"
+                    aria-label="Notifications"
+                >
+                    ♧
+                </a>
+
+
+                <div
+                    class="participant-user-avatar"
+                    id="participantAvatar"
+                >
+                    P
+                </div>
+
+
+                <div class="participant-user-details">
+
+                    <strong id="participantTopName">
+                        Participant
+                    </strong>
+
+                    <span>
+                        Participant
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PROFILE HERO
+        ================================================== -->
+
+        <section class="participant-profile-hero professional-profile-hero">
+
+            <div class="participant-profile-hero-left">
+
+                <div
+                    class="participant-profile-large-avatar professional-profile-avatar"
+                    id="profileAvatar"
+                >
+                    P
+                </div>
+
+
+                <div class="professional-profile-heading">
+
+                    <span class="participant-profile-label">
+                        PARTICIPANT ACCOUNT
+                    </span>
+
+                    <h2 id="profileDisplayName">
+                        Participant
+                    </h2>
+
+                    <p>
+                        Your registered information and account details
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="participant-profile-id-box professional-profile-id">
+
+                <span>
+                    PARTICIPANT ID
+                </span>
+
+                <strong id="profileIdTop">
+                    —
+                </strong>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PROFILE GRID
+        ================================================== -->
+
+        <section class="participant-profile-content professional-profile-grid">
+
+
+            <!-- =============================================
+                 PERSONAL INFORMATION
+            ============================================== -->
+
+            <div class="participant-panel participant-profile-information-panel">
+
+                <div class="participant-panel-header">
+
+                    <div>
+
+                        <span class="professional-section-label">
+                            PROFILE INFORMATION
+                        </span>
+
+                        <h2>
+                            Personal Details
+                        </h2>
+
+                        <p>
+                            Information associated with your participant account
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="participant-profile-information-grid">
+
+
+                    <!-- NAME -->
+
+                    <div class="participant-profile-detail">
+
+                        <div class="participant-profile-detail-icon">
+                            N
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Full Name
+                            </span>
+
+                            <strong id="profileName">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="participant-profile-detail">
+
+                        <div class="participant-profile-detail-icon">
+                            @
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Email Address
+                            </span>
+
+                            <strong
+                                id="profileEmail"
+                                class="profile-value-wrap"
+                            >
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PHONE -->
+
+                    <div class="participant-profile-detail">
+
+                        <div class="participant-profile-detail-icon">
+                            P
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Phone Number
+                            </span>
+
+                            <strong id="profilePhone">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- DEPARTMENT -->
+
+                    <div class="participant-profile-detail">
+
+                        <div class="participant-profile-detail-icon">
+                            D
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Department
+                            </span>
+
+                            <strong id="profileDepartment">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- COLLEGE -->
+
+                    <div class="participant-profile-detail">
+
+                        <div class="participant-profile-detail-icon">
+                            C
+                        </div>
+
+                        <div>
+
+                            <span>
+                                College / University
+                            </span>
+
+                            <strong
+                                id="profileCollege"
+                                class="profile-value-wrap"
+                            >
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- COLLEGE ID -->
+
+                    <div class="participant-profile-detail">
+
+                        <div class="participant-profile-detail-icon">
+                            #
+                        </div>
+
+                        <div>
+
+                            <span>
+                                College ID / Roll No.
+                            </span>
+
+                            <strong id="profileCollegeId">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PARTICIPANT ID -->
+
+                    <div class="participant-profile-detail">
+
+                        <div class="participant-profile-detail-icon">
+                            ID
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Participant ID
+                            </span>
+
+                            <strong id="profileId">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 ACCOUNT OVERVIEW
+            ============================================== -->
+
+            <div class="participant-panel participant-profile-account-panel">
+
+                <div class="participant-panel-header">
+
+                    <div>
+
+                        <span class="professional-section-label">
+                            ACCOUNT
+                        </span>
+
+                        <h2>
+                            Account Overview
+                        </h2>
+
+                        <p>
+                            Your current participation status
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div class="participant-account-status professional-account-status">
+
+                    <div class="participant-account-status-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Active Participant
+                        </strong>
+
+                        <span>
+                            Your account is active and ready for event participation.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="participant-account-divider"></div>
+
+
+                <!-- ACCOUNT TYPE -->
+
+                <div class="participant-account-row">
+
+                    <span>
+                        Account Type
+                    </span>
+<strong>
+    Registered Participant
+</strong>
+                </div>
+
+
+                <!-- REGISTRATION -->
+
+                <div class="participant-account-row">
+
+                    <span>
+                        Registration Access
+                    </span>
+
+                    <strong class="participant-access-active">
+                        Available
+                    </strong>
+
+                </div>
+
+
+                <!-- EVENTS -->
+
+                <div class="participant-account-row">
+
+                    <span>
+                        Event Participation
+                    </span>
+
+                    <strong class="participant-access-active">
+                        Enabled
+                    </strong>
+
+                </div>
+
+
+                <!-- SECURITY -->
+
+                <div class="participant-account-row">
+
+                    <span>
+                        Authentication
+                    </span>
+
+                    <strong class="participant-access-active">
+                        Secured
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        
+
+
+    </main>
+
+</div>
+
+
+
+<script src="../js/participant-profile.js"></script>
+
+</body>
+
+</html>

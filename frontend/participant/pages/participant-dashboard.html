@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Participant dashboard for the Serverless Event Management System."
+    >
+
+    <title>
+        Participant Dashboard | Event Management System
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="../../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/participant.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="participant-layout">
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="participant-sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="participant-brand">
+
+            <div class="participant-brand-icon">
+                EM
+            </div>
+
+            <div>
+
+                <h2>
+                    Event Management
+                </h2>
+
+                <span>
+                    Participant Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="participant-navigation">
+
+
+            <!-- Dashboard -->
+
+            <a
+                href="participant-dashboard.html"
+                class="participant-nav-link active"
+            >
+
+                <span class="participant-nav-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+
+            <!-- Events -->
+
+            <a
+                href="participant-events.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ▣
+                </span>
+
+                <span>
+                    Events
+                </span>
+
+            </a>
+
+
+
+            <!-- My Registrations -->
+
+            <a
+                href="participant-registrations.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ✓
+                </span>
+
+                <span>
+                    My Registrations
+                </span>
+
+            </a>
+
+
+
+            <!-- Notifications -->
+
+            <a
+                href="participant-notifications.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ♧
+                </span>
+
+                <span>
+                    Notifications
+                </span>
+
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- LOGOUT -->
+
+        <div class="participant-sidebar-bottom">
+
+            <button
+                type="button"
+                id="participantLogoutButton"
+                class="participant-logout-button"
+            >
+
+                <span class="participant-nav-icon">
+                    ↪
+                </span>
+
+                <span>
+                    Logout
+                </span>
+
+            </button>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="participant-main">
+
+
+        <!-- =========================================
+             TOP BAR
+        ========================================== -->
+
+        <header class="participant-topbar">
+
+
+            <div>
+
+                <span class="participant-page-label">
+                    PARTICIPANT PORTAL
+                </span>
+
+                <h1>
+                    Dashboard
+                </h1>
+
+            </div>
+
+
+
+            <div class="participant-user-area">
+
+
+                <!-- Notifications -->
+
+                <a
+                    href="participant-notifications.html"
+                    class="participant-notification-button"
+                    aria-label="Notifications"
+                >
+
+                    ♧
+
+                </a>
+
+
+
+                <!-- PROFILE MENU -->
+
+                <button
+                    type="button"
+                    id="participantProfileMenuButton"
+                    class="participant-profile-menu-button"
+                >
+
+
+                    <div
+                        class="participant-user-avatar"
+                        id="participantTopAvatar"
+                    >
+                        P
+                    </div>
+
+
+                    <div class="participant-user-details">
+
+                        <strong id="participantTopName">
+                            Participant
+                        </strong>
+
+                        <span>
+                            Participant
+                        </span>
+
+                    </div>
+
+
+                    <span class="participant-profile-chevron">
+                        ▾
+                    </span>
+
+
+                </button>
+
+
+
+                <!-- PROFILE DROPDOWN -->
+
+                <div
+                    id="participantProfileDropdown"
+                    class="participant-profile-dropdown"
+                    hidden
+                >
+
+
+                    <!-- Dropdown Header -->
+
+                    <div class="participant-dropdown-header">
+
+
+                        <div
+                            class="participant-dropdown-avatar"
+                            id="participantDropdownAvatar"
+                        >
+                            P
+                        </div>
+
+
+                        <div>
+
+                            <strong
+                                id="participantDropdownName"
+                            >
+                                Participant
+                            </strong>
+
+                            <span
+                                id="participantDropdownEmail"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- Dropdown Details -->
+
+                    <div class="participant-dropdown-details">
+
+
+                        <div>
+
+                            <span>
+                                Participant ID
+                            </span>
+
+                            <strong
+                                id="participantDropdownId"
+                            >
+                                —
+                            </strong>
+
+                        </div>
+
+
+
+                        <div>
+
+                            <span>
+                                College
+                            </span>
+
+                            <strong
+                                id="participantDropdownCollege"
+                            >
+                                —
+                            </strong>
+
+                        </div>
+
+
+
+                        <div>
+
+                            <span>
+                                Department
+                            </span>
+
+                            <strong
+                                id="participantDropdownDepartment"
+                            >
+                                —
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- FULL PROFILE -->
+
+                    <a
+                        href="participant-profile.html"
+                        class="participant-dropdown-profile-link"
+                    >
+
+                        View Full Profile →
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =========================================
+             WELCOME
+        ========================================== -->
+
+        <section class="participant-welcome participant-welcome-simple">
+
+
+            <div>
+
+                <span class="participant-welcome-label">
+                    WELCOME BACK
+                </span>
+
+
+                <h2>
+
+                    Welcome,
+
+                    <span id="participantName">
+                        Participant
+                    </span>
+
+                </h2>
+
+
+                <p>
+                    Manage your events and registrations from your dashboard.
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             STATISTICS
+        ========================================== -->
+
+        <section class="participant-statistics">
+
+
+            <!-- Total Events -->
+
+            <div class="participant-stat-card">
+
+
+                <div class="participant-stat-icon">
+                    E
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Total Events
+                    </span>
+
+                    <strong id="upcomingEventsCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Registrations -->
+
+            <div class="participant-stat-card">
+
+
+                <div class="participant-stat-icon">
+                    R
+                </div>
+
+
+                <div>
+
+                    <span>
+                        My Registrations
+                    </span>
+
+                    <strong id="registrationCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Notifications -->
+
+            <div class="participant-stat-card">
+
+
+                <div class="participant-stat-icon">
+                    N
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Notifications
+                    </span>
+
+                    <strong id="notificationCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             DASHBOARD GRID
+        ========================================== -->
+
+        <section class="participant-content-grid">
+
+
+            <!-- =====================================
+                 UPCOMING EVENTS
+            ====================================== -->
+
+            <div
+                class="participant-panel participant-events-panel"
+            >
+
+
+                <div class="participant-panel-header">
+
+
+                    <div>
+
+                        <h2>
+                            Upcoming Events
+                        </h2>
+
+                        <p>
+                            Events available for participation
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="participant-events.html"
+                        class="participant-view-link"
+                    >
+                        View All
+                    </a>
+
+
+                </div>
+
+
+
+                <div
+                    id="participantUpcomingEvents"
+                    class="participant-upcoming-events"
+                >
+
+                    <div class="participant-loading-state">
+                        Loading events...
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =====================================
+                 PROFILE SUMMARY
+            ====================================== -->
+
+            <div
+                class="participant-panel participant-profile-panel"
+            >
+
+
+                <div class="participant-panel-header">
+
+
+                    <div>
+
+                        <h2>
+                            Account Summary
+                        </h2>
+
+                        <p>
+                            Your participant information
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="participant-profile-summary">
+
+
+                    <div
+                        class="participant-profile-avatar"
+                        id="participantProfileAvatar"
+                    >
+                        P
+                    </div>
+
+
+                    <div class="participant-profile-name">
+
+
+                        <strong
+                            id="participantProfileName"
+                        >
+                            Participant
+                        </strong>
+
+
+                        <span>
+                            Registered Participant
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="participant-profile-details">
+
+
+                    <div class="participant-detail-row">
+
+
+                        <span>
+                            Email
+                        </span>
+
+
+                        <strong id="participantEmail">
+                            —
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <div class="participant-detail-row">
+
+
+                        <span>
+                            Participant ID
+                        </span>
+
+
+                        <strong id="participantId">
+                            —
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- FULL PROFILE -->
+
+                <button
+                    type="button"
+                    id="profileButton"
+                    class="participant-profile-button"
+                >
+
+                    View Full Profile
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================
+     DASHBOARD JAVASCRIPT
+========================================== -->
+
+<script src="../js/participant-dashboard.js"></script>
+
+
+</body>
+
+</html>

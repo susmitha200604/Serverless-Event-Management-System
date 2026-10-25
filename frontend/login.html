@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Login to the Serverless Event Management System."
+    >
+
+    <title>Login | Serverless Event Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="brand">
+
+                <span class="brand-icon">
+                    SE
+                </span>
+
+                <span>
+                    Serverless Event Management System
+                </span>
+
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="events.html">
+                    Events
+                </a>
+
+                <a href="register.html" class="nav-login">
+                    Create Account
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- Login -->
+
+    <main class="auth-main">
+
+        <div class="auth-container">
+
+            <div class="auth-card">
+
+                <div class="auth-header">
+
+                    <span
+        class="eyebrow"
+        id="loginRoleLabel"
+    >
+        ACCOUNT LOGIN
+    </span>
+
+    <h1 id="loginTitle">
+        Sign in to your account
+    </h1>
+
+    <p id="loginDescription">
+        Enter your credentials to continue.
+    </p>
+
+                </div>
+
+
+                <form
+                    id="loginForm"
+                    class="auth-form"
+                    novalidate
+                >
+
+                    <div class="form-group">
+
+                        <label for="loginEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <small
+                            class="form-error"
+                            id="loginEmailError"
+                        ></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="loginPassword">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="loginPasswordToggle"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                        <small
+                            class="form-error"
+                            id="loginPasswordError"
+                        ></small>
+
+                    </div>
+
+
+                    <div
+                        class="auth-message"
+                        id="loginMessage"
+                        hidden
+                        role="alert"
+                    ></div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary auth-submit"
+                        id="loginButton"
+                    >
+                        Sign In
+                    </button>
+
+                </form>
+
+
+                <div class="auth-footer">
+
+                    <p>
+                        Don't have an account?
+                        <a href="register.html">
+                            Create one
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="footer-bottom">
+            © 2026 Serverless Event Management System.
+            All rights reserved.
+        </div>
+
+    </footer>
+
+
+    <script src="js/portal.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+    name="description"
+    content="Manage events for the Serverless Event Management System."
+>
+
+<title>Manage Events | Event Management</title>
+
+<link
+    rel="stylesheet"
+    href="css/style.css"
+>
+
+<style>
+
+    /* =====================================================
+       PAGE
+    ===================================================== */
+
+    .events-page {
+        min-height: 100vh;
+    }
+
+    .events-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        margin-bottom: 28px;
+    }
+
+    .events-toolbar h2 {
+        margin-top: 6px;
+        font-size: 28px;
+        color: #172033;
+    }
+
+    .events-toolbar p {
+        margin-top: 8px;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .event-create-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 9px;
+        background: #2563eb;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .2s ease;
+    }
+
+    .event-create-button:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+    }
+
+
+    /* =====================================================
+       STATISTICS
+    ===================================================== */
+
+    .event-stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .event-stat-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: .2s ease;
+    }
+
+    .event-stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+    }
+
+    .event-stat-label {
+        font-size: 11px;
+        color: #64748b;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+    }
+
+    .event-stat-value {
+        margin-top: 7px;
+        font-size: 27px;
+        font-weight: 750;
+        color: #172033;
+    }
+
+    .event-stat-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eff6ff;
+        color: #2563eb;
+        font-size: 18px;
+    }
+
+
+    /* =====================================================
+       FILTERS
+    ===================================================== */
+
+    .event-filter-panel {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+    .filter-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .filter-heading h3 {
+        font-size: 14px;
+        color: #172033;
+    }
+
+    .filter-heading span {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+    .event-filters {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 12px;
+    }
+
+    .event-search,
+    .event-filter-select {
+        width: 100%;
+        height: 44px;
+        border: 1px solid #d8dee8;
+        border-radius: 9px;
+        padding: 0 13px;
+        background: #ffffff;
+        color: #334155;
+        outline: none;
+        font-size: 12px;
+    }
+
+    .event-search:focus,
+    .event-filter-select:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
+    }
+
+
+    /* =====================================================
+       LIST HEADER
+    ===================================================== */
+
+    .events-list-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 13px;
+    }
+
+    .events-list-heading h3 {
+        font-size: 16px;
+        color: #172033;
+    }
+
+    .events-list-heading span {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+
+    /* =====================================================
+       EVENT CARD
+    ===================================================== */
+
+    #eventsContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .professional-event-card {
+        background: #ffffff;
+        border: 1px solid #e3e8ef;
+        border-radius: 14px;
+        overflow: hidden;
+        transition: .2s ease;
+    }
+
+    .professional-event-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(15, 23, 42, .07);
+    }
+
+    .event-card-top {
+        display: grid;
+        grid-template-columns: minmax(260px, 1.1fr) 2fr 150px;
+        min-height: 165px;
+    }
+
+
+    /* =====================================================
+       SUMMARY
+    ===================================================== */
+
+    .event-summary {
+        padding: 22px;
+        border-right: 1px solid #edf0f4;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .event-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 11px;
+    }
+
+    .event-category-tag,
+    .event-status-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 8px;
+        border-radius: 6px;
+        font-size: 9px;
+        font-weight: 750;
+        text-transform: uppercase;
+        letter-spacing: .3px;
+    }
+
+    .event-category-tag {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    .event-status-tag.open {
+        background: #ecfdf5;
+        color: #059669;
+    }
+
+    .event-status-tag.closed {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+    .event-summary h3 {
+        font-size: 18px;
+        color: #172033;
+        margin-bottom: 7px;
+    }
+
+    .event-summary-description {
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.55;
+        max-width: 400px;
+
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+
+    /* =====================================================
+       DETAILS
+    ===================================================== */
+
+    .event-details-grid {
+        padding: 22px 25px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        align-content: center;
+    }
+
+    .event-detail {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+    }
+
+    .event-detail-icon {
+        width: 33px;
+        height: 33px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8fafc;
+        font-size: 14px;
+    }
+
+    .event-detail-label {
+        display: block;
+        color: #94a3b8;
+        font-size: 9px;
+        font-weight: 750;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        margin-bottom: 3px;
+    }
+
+    .event-detail-value {
+        display: block;
+        color: #334155;
+        font-size: 11px;
+        font-weight: 650;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 180px;
+    }
+
+
+    /* =====================================================
+       ACTIONS
+    ===================================================== */
+
+    .event-actions {
+        padding: 18px;
+        border-left: 1px solid #edf0f4;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .event-action-button {
+        width: 100%;
+        min-height: 35px;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 10px;
+        font-weight: 700;
+        transition: .15s ease;
+    }
+
+    .event-edit-button {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    .event-edit-button:hover {
+        background: #dbeafe;
+    }
+
+    .event-toggle-button {
+        background: #f8fafc;
+        color: #475569;
+    }
+
+    .event-toggle-button:hover {
+        background: #e2e8f0;
+    }
+
+    .event-delete-button {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+    .event-delete-button:hover {
+        background: #fee2e2;
+    }
+
+
+    /* =====================================================
+       EMPTY
+    ===================================================== */
+
+    .event-empty-state {
+        background: #ffffff;
+        border: 1px dashed #cbd5e1;
+        border-radius: 14px;
+        padding: 65px 20px;
+        text-align: center;
+    }
+
+    .event-empty-icon {
+        width: 52px;
+        height: 52px;
+        margin: 0 auto 15px;
+        border-radius: 12px;
+        background: #eff6ff;
+        color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+    }
+
+    .event-empty-state h3 {
+        font-size: 17px;
+        color: #172033;
+        margin-bottom: 7px;
+    }
+
+    .event-empty-state p {
+        color: #64748b;
+        font-size: 12px;
+        margin-bottom: 18px;
+    }
+
+
+    /* =====================================================
+       TOAST
+    ===================================================== */
+
+    .event-toast {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        width: 350px;
+        max-width: calc(100vw - 30px);
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 11px;
+        box-shadow: 0 12px 35px rgba(15, 23, 42, .14);
+        padding: 15px;
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        z-index: 9999;
+        animation: toastIn .25s ease;
+    }
+
+    .event-toast-icon {
+        width: 31px;
+        height: 31px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ecfdf5;
+        color: #059669;
+        font-weight: 700;
+    }
+
+    .event-toast.error .event-toast-icon {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+    .event-toast-title {
+        font-size: 12px;
+        font-weight: 750;
+        color: #172033;
+        margin-bottom: 3px;
+    }
+
+    .event-toast-message {
+        font-size: 11px;
+        color: #64748b;
+        line-height: 1.45;
+    }
+
+    .event-toast-close {
+        margin-left: auto;
+        border: none;
+        background: transparent;
+        color: #94a3b8;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+    @keyframes toastIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 1150px) {
+
+        .event-stat-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .event-card-top {
+            grid-template-columns: 240px 1fr 130px;
+        }
+
+        .event-details-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+    }
+
+
+    @media (max-width: 850px) {
+
+        .events-toolbar {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .event-filters {
+            grid-template-columns: 1fr;
+        }
+
+        .event-card-top {
+            grid-template-columns: 1fr;
+        }
+
+        .event-summary {
+            border-right: none;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .event-details-grid {
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .event-actions {
+            border-left: none;
+            flex-direction: row;
+        }
+
+        .event-action-button {
+            flex: 1;
+        }
+
+    }
+
+
+    @media (max-width: 600px) {
+
+        .event-stat-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .event-details-grid {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body class="dashboard-page events-page">
+
+```
+<!-- SIDEBAR -->
+
+<aside class="dashboard-sidebar">
+
+    <div class="dashboard-brand">
+
+        <span class="brand-icon">
+            SE
+        </span>
+
+        <div>
+
+            <strong>
+                Event Management
+            </strong>
+
+            <span>
+                Administration
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <nav class="dashboard-nav">
+
+        <a
+            href="admin-dashboard.html"
+            class="dashboard-nav-item"
+        >
+            <span class="nav-icon">▦</span>
+            Dashboard
+        </a>
+
+        <a
+            href="admin-events.html"
+            class="dashboard-nav-item active"
+        >
+            <span class="nav-icon">◫</span>
+            Manage Events
+        </a>
+
+        <a
+            href="admin-registrations.html"
+            class="dashboard-nav-item"
+        >
+            <span class="nav-icon">◎</span>
+            Registrations
+        </a>
+
+        <a
+            href="admin-participants.html"
+            class="dashboard-nav-item"
+        >
+            <span class="nav-icon">♙</span>
+            Participants
+        </a>
+
+        <a
+            href="admin-notifications.html"
+            class="dashboard-nav-item"
+        >
+            <span class="nav-icon">✉</span>
+            Notifications
+        
+
+    </nav>
+
+
+    <div class="dashboard-sidebar-bottom">
+
+        <a
+            href="index.html"
+            class="dashboard-nav-item"
+        >
+            <span class="nav-icon">←</span>
+            Back to Website
+        </a>
+
+        <button
+            type="button"
+            class="dashboard-nav-item logout-button"
+            id="adminLogout"
+        >
+            <span class="nav-icon">↪</span>
+            Sign Out
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="dashboard-main">
+
+    <header class="dashboard-topbar">
+
+        <div>
+
+            <span class="dashboard-page-label">
+                EVENT MANAGEMENT
+            </span>
+
+            <h1>
+                Manage Events
+            </h1>
+
+        </div>
+
+
+        <div class="dashboard-user">
+
+            <div class="dashboard-avatar">
+                AD
+            </div>
+
+            <div>
+
+                <strong>
+                    Administrator
+                </strong>
+
+                <span>
+                    System Admin
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- INTRO -->
+
+    <section class="events-toolbar">
+
+        <div>
+
+            <span class="eyebrow">
+                EVENT CONTROL CENTER
+            </span>
+
+            <h2>
+                Manage Your Events
+            </h2>
+
+            <p>
+                Create, schedule and manage all technical,
+                cultural and student activities from one place.
+            </p>
+
+        </div>
+
+
+        <a
+            href="create-event.html"
+            class="event-create-button"
+        >
+            <span>+</span>
+            Create Event
+        </a>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="event-stat-grid">
+
+        <div class="event-stat-card">
+
+            <div>
+
+                <div class="event-stat-label">
+                    Total Events
+                </div>
+
+                <div
+                    class="event-stat-value"
+                    id="totalEvents"
+                >
+                    0
+                </div>
+
+            </div>
+
+            <div class="event-stat-icon">
+                ◫
+            </div>
+
+        </div>
+
+
+        <div class="event-stat-card">
+
+            <div>
+
+                <div class="event-stat-label">
+                    Open Registration
+                </div>
+
+                <div
+                    class="event-stat-value"
+                    id="openEvents"
+                >
+                    0
+                </div>
+
+            </div>
+
+            <div class="event-stat-icon">
+                ✓
+            </div>
+
+        </div>
+
+
+        <div class="event-stat-card">
+
+            <div>
+
+                <div class="event-stat-label">
+                    Closed
+                </div>
+
+                <div
+                    class="event-stat-value"
+                    id="closedEvents"
+                >
+                    0
+                </div>
+
+            </div>
+
+            <div class="event-stat-icon">
+                ◷
+            </div>
+
+        </div>
+
+
+        <div class="event-stat-card">
+
+            <div>
+
+                <div class="event-stat-label">
+                    Total Capacity
+                </div>
+
+                <div
+                    class="event-stat-value"
+                    id="totalCapacity"
+                >
+                    0
+                </div>
+
+            </div>
+
+            <div class="event-stat-icon">
+                ♙
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FILTERS -->
+
+    <section class="event-filter-panel">
+
+        <div class="filter-heading">
+
+            <h3>
+                Search & Filter Events
+            </h3>
+
+            <span>
+                Find an event quickly
+            </span>
+
+        </div>
+
+
+        <div class="event-filters">
+
+            <input
+                type="search"
+                id="searchInput"
+                class="event-search"
+                placeholder="Search by event name, venue or organizer..."
+            >
+
+
+            <select
+                id="categoryFilter"
+                class="event-filter-select"
+            >
+
+               <option value="all">All Categories</option>
+<option value="Technical">Technical</option>
+<option value="Cultural">Cultural</option>
+<option value="Creative">Creative</option>
+<option value="Fun & Games">Fun &amp; Games</option>
+<option value="Sports">Sports</option>
+<option value="Literary">Literary</option>
+
+            </select>
+
+
+            <select
+                id="statusFilter"
+                class="event-filter-select"
+            >
+
+                <option value="">
+                    All Status
+                </option>
+
+                <option value="open">
+                    Open
+                </option>
+
+                <option value="closed">
+                    Closed
+                </option>
+
+            </select>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVENTS -->
+
+    <div class="events-list-heading">
+
+        <h3>
+            All Events
+        </h3>
+
+        <span id="eventCount">
+            0 events
+        </span>
+
+    </div>
+
+
+    <div id="eventsContainer"></div>
+
+</main>
+
+
+<script src="js/admin-events.js"></script>
+
+<script src="js/admin-security.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Participant notifications for the Event Management System."
+    >
+
+    <title>
+        Notifications | Event Management System
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="../../css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/participant.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="participant-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="participant-sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="participant-brand">
+
+            <div class="participant-brand-icon">
+                EM
+            </div>
+
+            <div>
+
+                <h2>
+                    Event Management
+                </h2>
+
+                <span>
+                    Participant Portal
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="participant-navigation">
+
+
+            <a
+                href="participant-dashboard.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a
+                href="participant-events.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ▣
+                </span>
+
+                <span>
+                    Events
+                </span>
+
+            </a>
+
+
+            <a
+                href="participant-registrations.html"
+                class="participant-nav-link"
+            >
+
+                <span class="participant-nav-icon">
+                    ✓
+                </span>
+
+                <span>
+                    My Registrations
+                </span>
+
+            </a>
+
+
+            
+
+            <a
+                href="participant-notifications.html"
+                class="participant-nav-link active"
+            >
+
+                <span class="participant-nav-icon">
+                    ♧
+                </span>
+
+                <span>
+                    Notifications
+                </span>
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- LOGOUT -->
+
+        <div class="participant-sidebar-bottom">
+
+            <button
+                type="button"
+                id="participantLogoutButton"
+                class="participant-logout-button"
+            >
+
+                <span class="participant-nav-icon">
+                    ↪
+                </span>
+
+                <span>
+                    Logout
+                </span>
+
+            </button>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="participant-main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="participant-topbar">
+
+
+            <div>
+
+                <span class="participant-page-label">
+                    PARTICIPANT PORTAL
+                </span>
+
+                <h1>
+                    Notifications
+                </h1>
+
+            </div>
+
+
+            <div class="participant-user-area">
+
+
+                <!-- Notification button -->
+
+                <a
+                    href="participant-notifications.html"
+                    class="participant-notification-button participant-notification-active"
+                    aria-label="Notifications"
+                >
+                    ♧
+                </a>
+
+
+                <!-- Avatar -->
+
+                <div
+                    id="participantAvatar"
+                    class="participant-user-avatar"
+                >
+                    P
+                </div>
+
+
+                <!-- User information -->
+
+                <div class="participant-user-details">
+
+                    <strong id="participantTopName">
+                        Participant
+                    </strong>
+
+                    <span>
+                        Participant
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             NOTIFICATION SUMMARY
+        ================================================== -->
+
+        <section class="participant-notification-summary">
+
+
+            <div>
+
+                <span class="participant-notification-label">
+                    PARTICIPANT UPDATES
+                </span>
+
+                <h2>
+                    Your Notifications
+                </h2>
+
+                <p>
+                    Stay updated with your registrations,
+                    events and important announcements.
+                </p>
+
+            </div>
+
+
+            <div class="participant-notification-summary-stats">
+
+
+                <div class="participant-notification-total">
+
+                    <span>
+                        TOTAL
+                    </span>
+
+                    <strong id="notificationCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="participant-notification-unread-total">
+
+                    <span>
+                        UNREAD
+                    </span>
+
+                    <strong id="unreadNotificationCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             NOTIFICATIONS
+        ================================================== -->
+
+        <section class="participant-notifications-section">
+
+
+            <div class="participant-section-heading">
+
+
+                <div>
+
+                    <h2>
+                        Recent Notifications
+                    </h2>
+
+                    <p>
+                        Important updates related to your participation.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 NOTIFICATION LIST
+            ================================================== -->
+
+            <div
+                id="participantNotificationsContainer"
+                class="participant-notifications-list"
+            >
+
+                <div class="participant-notifications-loading">
+
+                    <div class="participant-loading-spinner"></div>
+
+                    <p>
+                        Loading your notifications...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 EMPTY STATE
+            ================================================== -->
+
+            <div
+                id="noNotificationsMessage"
+                class="participant-notifications-empty"
+                hidden
+            >
+
+                <div class="participant-notifications-empty-icon">
+                    ♧
+                </div>
+
+
+                <h3>
+                    No Notifications Yet
+                </h3>
+
+
+                <p>
+                    You currently have no notifications.
+                    Updates about your registrations and
+                    events will appear here automatically.
+                </p>
+
+
+                <a
+                    href="participant-events.html"
+                    class="participant-notification-browse-button"
+                >
+                    Browse Events
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+<script src="../js/participant-notifications.js"></script>
+
+
+</body>
+
+</html>

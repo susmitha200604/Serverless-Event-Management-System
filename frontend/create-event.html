@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Create and manage events in the Serverless Event Management System."
+    >
+
+    <title>
+        Create Event | Event Management
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-brand">
+
+            <span class="brand-icon">
+                SE
+            </span>
+
+            <div>
+
+                <strong>
+                    Event Management
+                </strong>
+
+                <span>
+                    Administration
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="dashboard-nav">
+
+            <a
+                href="admin-dashboard.html"
+                class="dashboard-nav-item"
+            >
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+
+            <a
+                href="admin-events.html"
+                class="dashboard-nav-item"
+            >
+                <span class="nav-icon">◫</span>
+                Manage Events
+            </a>
+
+
+            <a
+                href="admin-registrations.html"
+                class="dashboard-nav-item"
+            >
+                <span class="nav-icon">◎</span>
+                Registrations
+            </a>
+
+
+            <a
+                href="admin-participants.html"
+                class="dashboard-nav-item"
+            >
+                <span class="nav-icon">♙</span>
+                Participants
+            </a>
+
+
+            <a
+                href="admin-notifications.html"
+                class="dashboard-nav-item"
+            >
+                <span class="nav-icon">✉</span>
+                Notifications
+            </a>
+
+
+            <a
+                href="admin-settings.html"
+                class="dashboard-nav-item"
+            >
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="dashboard-sidebar-bottom">
+
+            <a
+                href="index.html"
+                class="dashboard-nav-item"
+            >
+                <span class="nav-icon">←</span>
+                Back to Website
+            </a>
+
+
+            <button
+                type="button"
+                class="dashboard-nav-item logout-button"
+                id="adminLogout"
+            >
+                <span class="nav-icon">↪</span>
+                Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="dashboard-main">
+
+
+        <!-- =================================================
+             TOP BAR
+        ================================================== -->
+
+        <header class="dashboard-topbar">
+
+            <div>
+
+                <span class="dashboard-page-label">
+                    EVENT MANAGEMENT
+                </span>
+
+                <h1>
+                    Create Event
+                </h1>
+
+            </div>
+
+
+            <div class="dashboard-user">
+
+                <div class="dashboard-avatar">
+                    AD
+                </div>
+
+                <div>
+
+                    <strong>
+                        Administrator
+                    </strong>
+
+                    <span>
+                        System Admin
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             INTRODUCTION
+        ================================================== -->
+
+        <section class="dashboard-welcome">
+
+            <div>
+
+                <span class="eyebrow">
+                    EVENT SETUP
+                </span>
+
+                <h2>
+                    Create a New Event
+                </h2>
+
+                <p>
+                    Configure event details, schedule, venue
+                    and registration settings.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             EVENT FORM
+        ================================================== -->
+
+        <section class="dashboard-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        EVENT INFORMATION
+                    </span>
+
+                    <h2>
+                        Event Details
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <form
+                id="createEventForm"
+                class="admin-event-form"
+                novalidate
+            >
+
+
+                <!-- =================================================
+                     EVENT NAME
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label for="eventName">
+                        Event Name
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="eventName"
+                        name="eventName"
+                        maxlength="100"
+                        placeholder="Example: Code Sprint 2026"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- =================================================
+                     DESCRIPTION
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label for="eventDescription">
+                        Event Description
+                        <span>*</span>
+                    </label>
+
+                    <textarea
+                        id="eventDescription"
+                        name="eventDescription"
+                        rows="5"
+                        maxlength="500"
+                        placeholder="Describe the event, activities and participant experience..."
+                        required
+                    ></textarea>
+
+                    <small>
+                        Maximum 500 characters.
+                    </small>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     CATEGORY + STATUS
+                ================================================== -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label for="eventCategory">
+                            Category
+                            <span>*</span>
+                        </label>
+
+                        <select
+                            id="eventCategory"
+                            name="eventCategory"
+                            required
+                        >
+
+                            <option value="">
+                                Select category
+                            </option>
+
+                            <option value="technical">
+                                Technical
+                            </option>
+
+                            <option value="cultural">
+                                Cultural
+                            </option>
+
+                            <option value="creative">
+                                Creative
+                            </option>
+
+                            <option value="fun">
+                                Fun & Games
+                            </option>
+
+                            <option value="sports">
+                                Sports
+                            </option>
+
+                            <option value="literary">
+                                Literary
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="eventStatus">
+                            Event Status
+                            <span>*</span>
+                        </label>
+
+                        <select
+                            id="eventStatus"
+                            name="eventStatus"
+                            required
+                        >
+
+                            <option value="open">
+                                Open
+                            </option>
+
+                            <option value="draft">
+                                Draft
+                            </option>
+
+                            <option value="closed">
+                                Closed
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     START DATE + END DATE
+                ================================================== -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label for="eventStartDate">
+                            Start Date
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="date"
+                            id="eventStartDate"
+                            name="eventStartDate"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="eventEndDate">
+                            End Date
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="date"
+                            id="eventEndDate"
+                            name="eventEndDate"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <small>
+                        For a one-day event, use the same date
+                        for both fields. For a two-day event,
+                        select two consecutive dates.
+                    </small>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     START TIME + END TIME
+                ================================================== -->
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label for="startTime">
+                            Start Time
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="time"
+                            id="startTime"
+                            name="startTime"
+                            step="60"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="endTime">
+                            End Time
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="time"
+                            id="endTime"
+                            name="endTime"
+                            step="60"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     MAXIMUM PARTICIPANTS
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label for="eventCapacity">
+                        Maximum Participants
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="number"
+                        id="eventCapacity"
+                        name="eventCapacity"
+                        min="1"
+                        max="10000"
+                        placeholder="Example: 100"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- =================================================
+                     VENUE
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label for="eventVenue">
+                        Venue
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="eventVenue"
+                        name="eventVenue"
+                        maxlength="200"
+                        placeholder="Example: Aditya University – CSE Block, Seminar Hall 2"
+                        required
+                    >
+
+                    <small>
+                        Enter the college name, block/building
+                        and room or hall so participants know
+                        exactly where to go.
+                    </small>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ORGANIZER
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label for="eventOrganizer">
+                        Organizer
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="eventOrganizer"
+                        name="eventOrganizer"
+                        maxlength="150"
+                        placeholder="Example: Department of Computer Science & Engineering"
+                        required
+                    >
+
+                    <small>
+                        Enter the department, club or student
+                        organization conducting the event.
+                    </small>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     REGISTRATION DEADLINE
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label for="registrationDeadline">
+                        Registration Deadline
+                        <span>*</span>
+                    </label>
+
+                    <input
+                        type="date"
+                        id="registrationDeadline"
+                        name="registrationDeadline"
+                        required
+                    >
+
+                    <small>
+                        Registration must close on or before
+                        the event start date.
+                    </small>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     MESSAGE
+                ================================================== -->
+
+                <div
+                    id="formMessage"
+                    class="form-message"
+                    hidden
+                    role="alert"
+                ></div>
+
+
+
+                <!-- =================================================
+                     ACTIONS
+                ================================================== -->
+
+                <div class="form-actions">
+
+                    <a
+                        href="admin-events.html"
+                        class="dashboard-secondary-button"
+                    >
+                        Cancel
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="dashboard-primary-button"
+                    >
+                        Create Event
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="js/admin.js"></script>
+
+    <script src="js/create-event.js"></script>
+
+    <script src="js/admin-security.js"></script>
+
+
+</body>
+
+</html>
